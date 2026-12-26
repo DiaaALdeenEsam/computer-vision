@@ -1,0 +1,81 @@
+{
+  "source": "0",
+  "kind": "camera",
+  "settings": {
+    "detect_width": 640,
+    "denoise": "bilateral",
+    "denoise_ksize": 5,
+    "use_clahe": false,
+    "threshold": "bgnorm",
+    "adaptive_block": 31,
+    "adaptive_c": 10
+  },
+  "tracker": {
+    "frames": 326,
+    "full_detections": 326,
+    "votes": 0,
+    "searches": 326,
+    "lost": 0,
+    "replaced": 0,
+    "SEARCH": 326,
+    "LOCK": 0,
+    "READ": 0,
+    "TRACK": 0,
+    "LOST": 0
+  },
+  "full_detection_frac": 1.0,
+  "last_state": "SEARCH",
+  "last_solution": null,
+  "fps": {
+    "frames": 326,
+    "fps_median": 29.65,
+    "fps_mean": 29.25,
+    "fps_p10": 25.29,
+    "frame_ms_median": 33.73
+  },
+  "stages_ms": {
+    "capture": {
+      "median_ms": 7.903,
+      "mean_ms": 8.341,
+      "max_ms": 57.382
+    },
+    "downscale": {
+      "median_ms": 0.284,
+      "mean_ms": 0.289,
+      "max_ms": 0.576
+    },
+    "denoise": {
+      "median_ms": 1.053,
+      "mean_ms": 1.093,
+      "max_ms": 1.915
+    },
+    "contrast": {
+      "median_ms": 0.001,
+      "mean_ms": 0.001,
+      "max_ms": 0.007
+    },
+    "threshold": {
+      "median_ms": 2.989,
+      "mean_ms": 3.109,
+      "max_ms": 4.572
+    },
+    "candidates": {
+      "median_ms": 0.423,
+      "mean_ms": 0.447,
+      "max_ms": 0.824
+    },
+    "grid": {
+      "median_ms": 0.436,
+      "mean_ms": 0.46,
+      "max_ms": 0.851
+    },
+    "draw": {
+      "median_ms": 10.815,
+      "mean_ms": 11.136,
+      "max_ms": 23.935
+    }
+  },
+  "overlay_rebuilds": 0,
+  "search_to_track_s": [],
+  "state_changes": []
+}

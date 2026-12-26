@@ -1,0 +1,52 @@
+{
+  "source": "0",
+  "kind": "camera",
+  "settings": {
+    "detect_width": 640,
+    "denoise": "bilateral",
+    "denoise_ksize": 5,
+    "use_clahe": false,
+    "threshold": "bgnorm",
+    "adaptive_block": 31,
+    "adaptive_c": 10
+  },
+  "fps": {
+    "frames": 185,
+    "fps_median": 7.83,
+    "fps_mean": 8.94,
+    "fps_p10": 7.77,
+    "frame_ms_median": 127.75
+  },
+  "stages_ms": {
+    "capture": {
+      "median_ms": 116.719,
+      "mean_ms": 111.134,
+      "max_ms": 275.708
+    },
+    "downscale": {
+      "median_ms": 0.279,
+      "mean_ms": 0.301,
+      "max_ms": 3.087
+    },
+    "denoise": {
+      "median_ms": 0.996,
+      "mean_ms": 1.056,
+      "max_ms": 1.488
+    },
+    "contrast": {
+      "median_ms": 0.001,
+      "mean_ms": 0.001,
+      "max_ms": 0.002
+    },
+    "threshold": {
+      "median_ms": 3.549,
+      "mean_ms": 3.57,
+      "max_ms": 4.258
+    },
+    "draw": {
+      "median_ms": 2.261,
+      "mean_ms": 2.318,
+      "max_ms": 11.53
+    }
+  }
+}

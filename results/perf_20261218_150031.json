@@ -1,0 +1,159 @@
+{
+  "source": "0",
+  "kind": "camera",
+  "settings": {
+    "detect_width": 640,
+    "denoise": "bilateral",
+    "denoise_ksize": 5,
+    "use_clahe": false,
+    "threshold": "bgnorm",
+    "adaptive_block": 31,
+    "adaptive_c": 10
+  },
+  "tracker": {
+    "frames": 668,
+    "full_detections": 108,
+    "votes": 17,
+    "searches": 77,
+    "lost": 0,
+    "replaced": 0,
+    "SEARCH": 76,
+    "LOCK": 11,
+    "READ": 6,
+    "TRACK": 575,
+    "LOST": 0
+  },
+  "full_detection_frac": 0.1617,
+  "last_state": "TRACK",
+  "last_solution": {
+    "orientation_deg": 0,
+    "letters": [
+      "ELSBKQGBCN",
+      "NGCHCERNBS",
+      "DHDUUSRBSS",
+      "MBHEBRMNEJ",
+      "CAMERAROEN",
+      "PERDTESIJL",
+      "IRVRTFDSSS",
+      "XUILGLDIRW",
+      "EXICSBTVGP",
+      "LFVRRENROC"
+    ],
+    "words": {
+      "CAMERA": "found",
+      "PIXEL": "found",
+      "KERNEL": "found",
+      "FILTER": "found",
+      "CORNER": "found",
+      "VISION": "found",
+      "MATRIX": "found",
+      "EDGE": "found",
+      "ROBOT": "not_found"
+    }
+  },
+  "fps": {
+    "frames": 668,
+    "fps_median": 17.8,
+    "fps_mean": 18.73,
+    "fps_p10": 14.43,
+    "frame_ms_median": 56.19
+  },
+  "stages_ms": {
+    "capture": {
+      "median_ms": 8.783,
+      "mean_ms": 9.524,
+      "max_ms": 45.263
+    },
+    "downscale": {
+      "median_ms": 0.217,
+      "mean_ms": 0.255,
+      "max_ms": 1.299
+    },
+    "denoise": {
+      "median_ms": 0.95,
+      "mean_ms": 1.035,
+      "max_ms": 4.02
+    },
+    "contrast": {
+      "median_ms": 0.001,
+      "mean_ms": 0.001,
+      "max_ms": 0.002
+    },
+    "threshold": {
+      "median_ms": 2.966,
+      "mean_ms": 3.122,
+      "max_ms": 9.975
+    },
+    "candidates": {
+      "median_ms": 0.944,
+      "mean_ms": 1.033,
+      "max_ms": 4.095
+    },
+    "grid": {
+      "median_ms": 0.98,
+      "mean_ms": 3.663,
+      "max_ms": 27.413
+    },
+    "draw": {
+      "median_ms": 24.42,
+      "mean_ms": 22.976,
+      "max_ms": 30.416
+    },
+    "select": {
+      "median_ms": 5.811,
+      "mean_ms": 7.743,
+      "max_ms": 17.16
+    },
+    "warp": {
+      "median_ms": 5.166,
+      "mean_ms": 5.866,
+      "max_ms": 9.058
+    },
+    "cells": {
+      "median_ms": 0.127,
+      "mean_ms": 0.142,
+      "max_ms": 0.23
+    },
+    "track": {
+      "median_ms": 7.223,
+      "mean_ms": 7.865,
+      "max_ms": 23.617
+    },
+    "read": {
+      "median_ms": 26.471,
+      "mean_ms": 32.19,
+      "max_ms": 59.812
+    },
+    "search": {
+      "median_ms": 1.225,
+      "mean_ms": 1.466,
+      "max_ms": 3.873
+    },
+    "occlusion": {
+      "median_ms": 1.048,
+      "mean_ms": 0.992,
+      "max_ms": 3.117
+    }
+  },
+  "overlay_rebuilds": 1,
+  "search_to_track_s": [
+    0.975
+  ],
+  "state_changes": [
+    [
+      3.091,
+      77,
+      "SEARCH -> LOCK (grid 10x10)"
+    ],
+    [
+      3.536,
+      88,
+      "LOCK -> READ (paper still)"
+    ],
+    [
+      4.066,
+      94,
+      "READ -> TRACK (8 words)"
+    ]
+  ]
+}

@@ -1,0 +1,31 @@
+kind,seed,false_positive,reason
+text_page,0,False,not regular (0.02)
+empty_table,0,False,no quadrilateral
+blank_paper,0,False,no quadrilateral
+text_page,1,False,not regular (0.03)
+empty_table,1,False,no quadrilateral
+blank_paper,1,False,no quadrilateral
+text_page,2,False,no quadrilateral
+empty_table,2,False,no quadrilateral
+blank_paper,2,False,no quadrilateral
+text_page,3,False,not regular (0.03)
+empty_table,3,False,no quadrilateral
+blank_paper,3,False,no quadrilateral
+text_page,4,False,not regular (0.04)
+empty_table,4,False,no quadrilateral
+blank_paper,4,False,no quadrilateral
+text_page,5,False,not regular (0.01)
+empty_table,5,False,no quadrilateral
+blank_paper,5,False,no quadrilateral
+text_page,6,False,not regular (-0.00)
+empty_table,6,False,no quadrilateral
+blank_paper,6,False,no quadrilateral
+text_page,7,False,no quadrilateral
+empty_table,7,False,no quadrilateral
+blank_paper,7,False,no quadrilateral
+text_page,8,False,not regular (0.04)
+empty_table,8,False,no quadrilateral
+blank_paper,8,False,no quadrilateral
+text_page,9,False,not regular (0.01)
+empty_table,9,False,no quadrilateral
+blank_paper,9,False,no quadrilateral

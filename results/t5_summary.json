@@ -1,0 +1,89 @@
+{
+  "projection_static": {
+    "smoothed": {
+      "corner_err_mean": 0.236,
+      "corner_err_p95": 0.247,
+      "corner_err_max": 0.254,
+      "cell_centre_err_mean": 0.244,
+      "frame_to_frame_motion_mean": 0.0096,
+      "frames": 292
+    },
+    "raw": {
+      "corner_err_mean": 0.241,
+      "corner_err_p95": 0.269,
+      "corner_err_max": 0.333,
+      "cell_centre_err_mean": 0.246,
+      "frame_to_frame_motion_mean": 0.0723,
+      "frames": 292
+    }
+  },
+  "projection_motion": {
+    "smoothed": {
+      "corner_err_mean": 0.376,
+      "corner_err_p95": 0.499,
+      "corner_err_max": 1.105,
+      "cell_centre_err_mean": 0.325,
+      "frame_to_frame_motion_mean": 3.088,
+      "frames": 312
+    },
+    "raw": {
+      "corner_err_mean": 0.323,
+      "corner_err_p95": 0.528,
+      "corner_err_max": 0.618,
+      "cell_centre_err_mean": 0.292,
+      "frame_to_frame_motion_mean": 3.1421,
+      "frames": 312
+    }
+  },
+  "occlusion": {
+    "none": {
+      "line_on_hand_%": 100.0,
+      "visible_line_removed_%": 0.0
+    },
+    "cells": {
+      "line_on_hand_%": 13.19,
+      "visible_line_removed_%": 3.97
+    },
+    "pixels": {
+      "line_on_hand_%": 1.96,
+      "visible_line_removed_%": 4.34
+    }
+  },
+  "speed_T1_T5": {
+    "ms_median": 15.71,
+    "fps_median": 63.7,
+    "ms_p95": 22.45,
+    "overlay_rebuilds": 1,
+    "frames": 320
+  },
+  "example_example_1.png": {
+    "state": "TRACK",
+    "found": 8,
+    "words": {
+      "CAMERA": "found",
+      "PIXEL": "found",
+      "KERNEL": "found",
+      "FILTER": "found",
+      "CORNER": "found",
+      "VISION": "found",
+      "MATRIX": "found",
+      "EDGE": "found",
+      "ROBOT": "not_found"
+    }
+  },
+  "example_example_2.jpg": {
+    "state": "TRACK",
+    "found": 8,
+    "words": {
+      "CAMERA": "found",
+      "PIXEL": "found",
+      "KERNEL": "found",
+      "FILTER": "found",
+      "CORNER": "found",
+      "VISION": "found",
+      "MATRIX": "found",
+      "EDGE": "found",
+      "ROBOT": "not_found"
+    }
+  }
+}

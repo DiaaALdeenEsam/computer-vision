@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AR Word Search — واجهة الويب</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Real-Time AR Word Search Solver</h1>
+    <p class="sub">نفس الـ Pipeline (T1 → T5) التي تعمل من الـ Terminal، من المتصفح</p>
+  </div>
+  <div class="conn" id="conn"><span class="dot"></span><span id="connText">جارٍ الاتصال…</span></div>
+</header>
+
+<main>
+  <!-- ============================================================ source -->
+  <section class="card controls">
+    <div class="row">
+      <span class="label">المصدر</span>
+      <label class="btn primary">
+        رفع صورة أو فيديو
+        <input type="file" id="fileInput" accept="image/*,video/*" hidden>
+      </label>
+      <button class="btn" id="camBtn">تشغيل الكاميرا</button>
+      <button class="btn" id="photoBtn" disabled>التقاط صورة</button>
+      <button class="btn" id="recCamBtn" disabled>تسجيل فيديو</button>
+      <span class="sep"></span>
+      <button class="btn" id="pauseBtn" disabled title="SPACE">إيقاف مؤقت</button>
+      <button class="btn" id="rereadBtn" title="r">إعادة القراءة</button>
+      <button class="btn" id="resetBtn" title="x">Reset</button>
+      <button class="btn" id="snapBtn" title="s">حفظ Snapshot</button>
+      <button class="btn" id="recOutBtn">تسجيل الخرج</button>
+      <button class="btn" id="reportBtn">حفظ تقرير الأداء</button>
+    </div>
+    <div class="row settings">
+      <label>Noise filter
+        <select id="denoise"></select></label>
+      <label>Threshold
+        <select id="threshold"></select></label>
+      <label title="يضيف عيباً مقصوداً للصورة قبل المعالجة (كما في تجربة T1)">عيب مصطنع
+        <select id="degrade"></select></label>
+      <label class="chk"><input type="checkbox" id="repair"> إصلاح العيب بالفلتر المناسب</label>
+      <label class="chk"><input type="checkbox" id="autoFix" checked> تحسين تلقائي للكاميرا</label>
+      <label class="chk"><input type="checkbox" id="mirror"> Mirror</label>
+      <label class="chk"><input type="checkbox" id="smooth"> Pose smoothing</label>
+      <label class="chk"><input type="checkbox" id="debug"> Debug</label>
+      <label class="chk"><input type="checkbox" id="showViews" checked> عرض الفلاتر</label>
+      <label class="chk" title="الفيديو المرفوع: كل Frame بالترتيب (أدق) أو بالسرعة الحقيقية">
+        <input type="checkbox" id="everyFrame" checked> كل Frame من الفيديو</label>
+    </div>
+    <div class="words-body">
+      <button class="btn" id="arabicBtn" type="button" aria-pressed="false">وضع العربية</button>
+      <button class="btn" id="freeBtn" type="button" aria-pressed="false">الكلمات المنعطفة (وصلة)</button>
+      <button class="btn" id="nextPathBtn" type="button" title="n" hidden>المسار التالي</button>
+    </div>
+    <details class="words" id="arabicSection" hidden open>
+      <summary>الكلمات العربية</summary>
+      <div class="words-body">
+        <textarea id="wordsAr" rows="6" dir="rtl" lang="ar" placeholder="كلمة في كل سطر"></textarea>
+        <div class="col">
+          <label class="btn">تحميل ملف .txt
+            <input type="file" id="wordsArFile" accept=".txt,text/plain" hidden></label>
+          <button class="btn primary" id="wordsArApply" type="button">تطبيق</button>
+        </div>
+      </div>
+    </details>
+    <details class="words">
+      <summary>قائمة الكلمات <span id="wordsCount" class="muted"></span></summary>
+      <div class="words-body">
+        <textarea id="wordsText" rows="6" spellcheck="false" placeholder="كلمة في كل سطر"></textarea>
+        <div class="col">
+          <label class="btn">تحميل ملف .txt
+            <input type="file" id="wordsFile" accept=".txt,text/plain" hidden></label>
+          <button class="btn primary" id="wordsApply">تطبيق</button>
+          <span class="muted small">تطبيق الكلمات يبدأ القراءة من جديد</span>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <!-- ============================================================ output + info -->
+  <section class="stage">
+    <div class="card viewer">
+      <div class="viewer-head">
+        <span id="sourceName" class="muted">لا يوجد مصدر بعد: ارفع ملفاً أو شغّل الكاميرا</span>
+        <span id="recBadge" class="rec" hidden>● REC</span>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="out" width="1280" height="720"></canvas>
+        <div id="placeholder" class="placeholder">
+          <div>ارفع صورة أو فيديو لورقة Word Search، أو شغّل الكاميرا</div>
+          <div class="muted small">الاختصارات: SPACE إيقاف · r قراءة · x Reset · s Snapshot · d Debug · f فلتر · t Threshold · m Mirror</div>
+        </div>
+      </div>
+      <div class="progress" id="progressWrap" hidden><div id="progress"></div></div>
+      <video id="camVideo" playsinline muted hidden></video>
+    </div>
+
+    <aside class="card info">
+      <div class="state-line">
+        <span class="state" id="state">—</span>
+        <span class="fps" id="fps">— FPS</span>
+      </div>
+      <div class="states" id="states">
+        <span data-s="SEARCH">SEARCH</span><span data-s="LOCK">LOCK</span><span data-s="READ">READ</span><span data-s="TRACK">TRACK</span><span data-s="LOST">LOST</span>
+      </div>
+      <dl class="kv" id="kv"></dl>
+
+      <h3>الكلمات <span id="foundCount" class="muted"></span></h3>
+      <ul class="words-list" id="wordsList"></ul>
+
+      <h3>مصفوفة الحروف <span id="orient" class="muted"></span></h3>
+      <div id="letters" class="letters muted small">تظهر بعد القراءة (READ → TRACK)</div>
+
+      <h3>أقل الخلايا ثقة (Top-3)</h3>
+      <ul id="lowConf" class="low small"></ul>
+
+      <h3>زمن كل مرحلة (ms)</h3>
+      <div id="stages" class="stages"></div>
+
+      <h3>سجل الأحداث</h3>
+      <ol id="events" class="events small"></ol>
+    </aside>
+  </section>
+
+  <!-- ============================================================ captures -->
+  <section class="card" id="capturesCard" hidden>
+    <h2>اللقطات والتسجيلات</h2>
+    <div class="captures" id="captures"></div>
+  </section>
+
+  <!-- ============================================================ filters -->
+  <section class="card" id="viewsCard">
+    <div class="views-head">
+      <h2>تأثير الفلاتر على الـ Frame الحالي (T1 / T2)</h2>
+      <span class="muted small">Sharpness = تباين الـ Laplacian (التنعيم يخفّضه) · PSNR يظهر عند إضافة عيب مصطنع (مقارنة بالصورة قبل العيب) · Ink = نسبة الحبر في الصورة الثنائية</span>
+    </div>
+    <div class="views" id="views"><div class="muted">تظهر هنا بعد أول Frame</div></div>
+    <h2 class="mt">الشبكة بعد الـ Warp</h2>
+    <div class="views wide" id="gridViews"><div class="muted">تظهر عند إيجاد الشبكة</div></div>
+  </section>
+</main>
+
+<div id="toast" class="toast" hidden></div>
+<canvas id="work" hidden></canvas>
+<script src="/static/app.js"></script>
+</body>
+</html>

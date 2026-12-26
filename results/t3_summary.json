@@ -1,0 +1,373 @@
+{
+  "grid_not_found": 0,
+  "with_features|real": {
+    "cases": 120,
+    "letter_acc": 0.9693,
+    "orientation_ok": 1.0,
+    "words_correct/true": "893/960",
+    "words_false": 0,
+    "words_uncertain": 35,
+    "solve_ms_median": 55.0
+  },
+  "with_features|held_out_font": {
+    "cases": 24,
+    "letter_acc": 0.9918,
+    "orientation_ok": 1.0,
+    "words_correct/true": "192/192",
+    "words_false": 0,
+    "words_uncertain": 8,
+    "solve_ms_median": 77.9
+  },
+  "with_features|most_confused_pairs": {
+    "E/S": 60,
+    "B/E": 58,
+    "G/O": 47,
+    "N/R": 42,
+    "F/P": 41,
+    "B/S": 30,
+    "O/Q": 21,
+    "H/M": 19,
+    "K/X": 18,
+    "I/Z": 16
+  },
+  "template_only|real": {
+    "cases": 120,
+    "letter_acc": 0.9649,
+    "orientation_ok": 1.0,
+    "words_correct/true": "893/960",
+    "words_false": 0,
+    "words_uncertain": 49,
+    "solve_ms_median": 50.5
+  },
+  "template_only|held_out_font": {
+    "cases": 24,
+    "letter_acc": 0.9934,
+    "orientation_ok": 1.0,
+    "words_correct/true": "191/192",
+    "words_false": 0,
+    "words_uncertain": 3,
+    "solve_ms_median": 54.2
+  },
+  "template_only|most_confused_pairs": {
+    "K/X": 80,
+    "E/S": 60,
+    "B/E": 58,
+    "G/O": 48,
+    "N/R": 42,
+    "F/P": 41,
+    "D/O": 31,
+    "B/S": 30,
+    "H/M": 19,
+    "O/Q": 18
+  },
+  "with_features|real_by_condition": {
+    "clean": 1.0,
+    "half_size": 0.9983,
+    "motion_blur": 0.8485,
+    "noise": 0.9996,
+    "uneven_light": 1.0
+  },
+  "held_out_fonts_used": {
+    "segoeuib (for Inter Bold)": "C:/Windows/Fonts/segoeuib.ttf",
+    "calibrib (for Fira Sans Bold)": "C:/Windows/Fonts/calibrib.ttf",
+    "trebucbd (for Roboto)": "C:/Windows/Fonts/trebucbd.ttf",
+    "Candarab (for Open Sans)": "C:/Windows/Fonts/Candarab.ttf",
+    "bahnschrift (for Montserrat)": "C:/Windows/Fonts/bahnschrift.ttf",
+    "Hershey (OpenCV)": null
+  },
+  "with_features|held_out_by_font": {
+    "segoeuib (for Inter Bold)": 1.0,
+    "calibrib (for Fira Sans Bold)": 0.9941,
+    "trebucbd (for Roboto)": 0.9989,
+    "Candarab (for Open Sans)": 0.9935,
+    "bahnschrift (for Montserrat)": 0.9876,
+    "Hershey (OpenCV)": 0.9765
+  },
+  "errors_analysed": [
+    {
+      "case": "example_1.png|rot3|noise",
+      "true": "D",
+      "read": "O",
+      "top3": [
+        [
+          "O",
+          0.894
+        ],
+        [
+          "D",
+          0.883
+        ],
+        [
+          "Q",
+          0.761
+        ]
+      ]
+    },
+    {
+      "case": "example_1.png|rot3|motion_blur",
+      "true": "Q",
+      "read": "O",
+      "top3": [
+        [
+          "O",
+          0.786
+        ],
+        [
+          "Q",
+          0.747
+        ],
+        [
+          "G",
+          0.719
+        ]
+      ]
+    },
+    {
+      "case": "example_1.png|rot3|motion_blur",
+      "true": "H",
+      "read": "N",
+      "top3": [
+        [
+          "N",
+          0.775
+        ],
+        [
+          "M",
+          0.759
+        ],
+        [
+          "H",
+          0.757
+        ]
+      ]
+    },
+    {
+      "case": "example_1.png|rot3|motion_blur",
+      "true": "S",
+      "read": "B",
+      "top3": [
+        [
+          "B",
+          0.772
+        ],
+        [
+          "S",
+          0.766
+        ],
+        [
+          "G",
+          0.698
+        ]
+      ]
+    },
+    {
+      "case": "example_1.png|rot3|motion_blur",
+      "true": "D",
+      "read": "O",
+      "top3": [
+        [
+          "O",
+          0.798
+        ],
+        [
+          "D",
+          0.781
+        ],
+        [
+          "B",
+          0.718
+        ]
+      ]
+    },
+    {
+      "case": "example_1.png|rot3|motion_blur",
+      "true": "H",
+      "read": "N",
+      "top3": [
+        [
+          "N",
+          0.778
+        ],
+        [
+          "M",
+          0.76
+        ],
+        [
+          "H",
+          0.758
+        ]
+      ]
+    },
+    {
+      "case": "example_1.png|rot3|motion_blur",
+      "true": "R",
+      "read": "N",
+      "top3": [
+        [
+          "N",
+          0.694
+        ],
+        [
+          "A",
+          0.679
+        ],
+        [
+          "R",
+          0.67
+        ]
+      ]
+    },
+    {
+      "case": "example_1.png|rot3|motion_blur",
+      "true": "S",
+      "read": "B",
+      "top3": [
+        [
+          "B",
+          0.772
+        ],
+        [
+          "S",
+          0.766
+        ],
+        [
+          "G",
+          0.698
+        ]
+      ]
+    },
+    {
+      "case": "example_1.png|rot3|motion_blur",
+      "true": "H",
+      "read": "M",
+      "top3": [
+        [
+          "M",
+          0.759
+        ],
+        [
+          "N",
+          0.753
+        ],
+        [
+          "H",
+          0.747
+        ]
+      ]
+    },
+    {
+      "case": "example_1.png|rot3|motion_blur",
+      "true": "M",
+      "read": "N",
+      "top3": [
+        [
+          "N",
+          0.648
+        ],
+        [
+          "M",
+          0.647
+        ],
+        [
+          "W",
+          0.639
+        ]
+      ]
+    },
+    {
+      "case": "example_1.png|rot3|motion_blur",
+      "true": "R",
+      "read": "N",
+      "top3": [
+        [
+          "N",
+          0.694
+        ],
+        [
+          "R",
+          0.682
+        ],
+        [
+          "A",
+          0.676
+        ]
+      ]
+    },
+    {
+      "case": "example_1.png|rot3|motion_blur",
+      "true": "D",
+      "read": "O",
+      "top3": [
+        [
+          "O",
+          0.791
+        ],
+        [
+          "D",
+          0.773
+        ],
+        [
+          "B",
+          0.718
+        ]
+      ]
+    },
+    {
+      "case": "example_1.png|rot33|motion_blur",
+      "true": "H",
+      "read": "N",
+      "top3": [
+        [
+          "N",
+          0.754
+        ],
+        [
+          "H",
+          0.748
+        ],
+        [
+          "M",
+          0.741
+        ]
+      ]
+    },
+    {
+      "case": "example_1.png|rot33|motion_blur",
+      "true": "H",
+      "read": "M",
+      "top3": [
+        [
+          "M",
+          0.756
+        ],
+        [
+          "N",
+          0.741
+        ],
+        [
+          "H",
+          0.737
+        ]
+      ]
+    },
+    {
+      "case": "example_1.png|rot33|motion_blur",
+      "true": "M",
+      "read": "W",
+      "top3": [
+        [
+          "W",
+          0.668
+        ],
+        [
+          "M",
+          0.635
+        ],
+        [
+          "N",
+          0.593
+        ]
+      ]
+    }
+  ]
+}

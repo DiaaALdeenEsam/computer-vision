@@ -1,0 +1,828 @@
+{
+  "smallest_cell_px_all_words": {
+    "example_1 (10x10, Arial-like)": 12.8,
+    "generated 12x12 (segoeuib (for Inter Bold))": 18.6
+  },
+  "smallest_cell_px_letters_99pct": {
+    "example_1 (10x10, Arial-like)": 25.6,
+    "generated 12x12 (segoeuib (for Inter Bold))": 23.2
+  },
+  "max_tilt_deg_all_words": {
+    "tilt_x": {
+      "example_1 (10x10, Arial-like)": 60,
+      "generated 12x12 (segoeuib (for Inter Bold))": 65
+    },
+    "tilt_y": {
+      "example_1 (10x10, Arial-like)": 60,
+      "generated 12x12 (segoeuib (for Inter Bold))": 60
+    }
+  },
+  "cell_size_sweep": [
+    {
+      "sheet": "example_1 (10x10, Arial-like)",
+      "cell_px": 38.4,
+      "letter_acc": 0.9967,
+      "all_words_right": true
+    },
+    {
+      "sheet": "example_1 (10x10, Arial-like)",
+      "cell_px": 36.3,
+      "letter_acc": 1.0,
+      "all_words_right": true
+    },
+    {
+      "sheet": "example_1 (10x10, Arial-like)",
+      "cell_px": 34.2,
+      "letter_acc": 1.0,
+      "all_words_right": true
+    },
+    {
+      "sheet": "example_1 (10x10, Arial-like)",
+      "cell_px": 32.0,
+      "letter_acc": 1.0,
+      "all_words_right": true
+    },
+    {
+      "sheet": "example_1 (10x10, Arial-like)",
+      "cell_px": 29.9,
+      "letter_acc": 1.0,
+      "all_words_right": true
+    },
+    {
+      "sheet": "example_1 (10x10, Arial-like)",
+      "cell_px": 27.7,
+      "letter_acc": 0.9967,
+      "all_words_right": true
+    },
+    {
+      "sheet": "example_1 (10x10, Arial-like)",
+      "cell_px": 25.6,
+      "letter_acc": 0.9967,
+      "all_words_right": true
+    },
+    {
+      "sheet": "example_1 (10x10, Arial-like)",
+      "cell_px": 23.5,
+      "letter_acc": 0.9733,
+      "all_words_right": true
+    },
+    {
+      "sheet": "example_1 (10x10, Arial-like)",
+      "cell_px": 21.3,
+      "letter_acc": 0.9933,
+      "all_words_right": true
+    },
+    {
+      "sheet": "example_1 (10x10, Arial-like)",
+      "cell_px": 19.2,
+      "letter_acc": 0.99,
+      "all_words_right": true
+    },
+    {
+      "sheet": "example_1 (10x10, Arial-like)",
+      "cell_px": 17.1,
+      "letter_acc": 0.9733,
+      "all_words_right": true
+    },
+    {
+      "sheet": "example_1 (10x10, Arial-like)",
+      "cell_px": 14.9,
+      "letter_acc": 0.9733,
+      "all_words_right": true
+    },
+    {
+      "sheet": "example_1 (10x10, Arial-like)",
+      "cell_px": 12.8,
+      "letter_acc": 0.91,
+      "all_words_right": true
+    },
+    {
+      "sheet": "example_1 (10x10, Arial-like)",
+      "cell_px": 10.7,
+      "letter_acc": 0.74,
+      "all_words_right": false
+    },
+    {
+      "sheet": "example_1 (10x10, Arial-like)",
+      "cell_px": 8.5,
+      "letter_acc": 0.0,
+      "all_words_right": false
+    },
+    {
+      "sheet": "example_1 (10x10, Arial-like)",
+      "cell_px": 6.4,
+      "letter_acc": 0.0,
+      "all_words_right": false
+    },
+    {
+      "sheet": "generated 12x12 (segoeuib (for Inter Bold))",
+      "cell_px": 41.8,
+      "letter_acc": 1.0,
+      "all_words_right": true
+    },
+    {
+      "sheet": "generated 12x12 (segoeuib (for Inter Bold))",
+      "cell_px": 39.4,
+      "letter_acc": 1.0,
+      "all_words_right": true
+    },
+    {
+      "sheet": "generated 12x12 (segoeuib (for Inter Bold))",
+      "cell_px": 37.1,
+      "letter_acc": 1.0,
+      "all_words_right": true
+    },
+    {
+      "sheet": "generated 12x12 (segoeuib (for Inter Bold))",
+      "cell_px": 34.8,
+      "letter_acc": 1.0,
+      "all_words_right": true
+    },
+    {
+      "sheet": "generated 12x12 (segoeuib (for Inter Bold))",
+      "cell_px": 32.5,
+      "letter_acc": 1.0,
+      "all_words_right": true
+    },
+    {
+      "sheet": "generated 12x12 (segoeuib (for Inter Bold))",
+      "cell_px": 30.2,
+      "letter_acc": 0.9977,
+      "all_words_right": true
+    },
+    {
+      "sheet": "generated 12x12 (segoeuib (for Inter Bold))",
+      "cell_px": 27.8,
+      "letter_acc": 1.0,
+      "all_words_right": true
+    },
+    {
+      "sheet": "generated 12x12 (segoeuib (for Inter Bold))",
+      "cell_px": 25.5,
+      "letter_acc": 1.0,
+      "all_words_right": true
+    },
+    {
+      "sheet": "generated 12x12 (segoeuib (for Inter Bold))",
+      "cell_px": 23.2,
+      "letter_acc": 0.9954,
+      "all_words_right": true
+    },
+    {
+      "sheet": "generated 12x12 (segoeuib (for Inter Bold))",
+      "cell_px": 20.9,
+      "letter_acc": 0.9884,
+      "all_words_right": true
+    },
+    {
+      "sheet": "generated 12x12 (segoeuib (for Inter Bold))",
+      "cell_px": 18.6,
+      "letter_acc": 0.9861,
+      "all_words_right": true
+    },
+    {
+      "sheet": "generated 12x12 (segoeuib (for Inter Bold))",
+      "cell_px": 16.2,
+      "letter_acc": 0.9699,
+      "all_words_right": false
+    },
+    {
+      "sheet": "generated 12x12 (segoeuib (for Inter Bold))",
+      "cell_px": 13.9,
+      "letter_acc": 0.8981,
+      "all_words_right": false
+    },
+    {
+      "sheet": "generated 12x12 (segoeuib (for Inter Bold))",
+      "cell_px": 11.6,
+      "letter_acc": 0.794,
+      "all_words_right": false
+    },
+    {
+      "sheet": "generated 12x12 (segoeuib (for Inter Bold))",
+      "cell_px": 9.3,
+      "letter_acc": 0.5347,
+      "all_words_right": false
+    },
+    {
+      "sheet": "generated 12x12 (segoeuib (for Inter Bold))",
+      "cell_px": 7.0,
+      "letter_acc": 0.0,
+      "all_words_right": false
+    }
+  ],
+  "tilt_sweep": [
+    {
+      "sheet": "example_1 (10x10, Arial-like)",
+      "axis": "tilt_x",
+      "tilt_deg": 0,
+      "found": true,
+      "letter_acc": 1.0,
+      "words": 8,
+      "all_words_right": true
+    },
+    {
+      "sheet": "example_1 (10x10, Arial-like)",
+      "axis": "tilt_x",
+      "tilt_deg": 5,
+      "found": true,
+      "letter_acc": 1.0,
+      "words": 8,
+      "all_words_right": true
+    },
+    {
+      "sheet": "example_1 (10x10, Arial-like)",
+      "axis": "tilt_x",
+      "tilt_deg": 10,
+      "found": true,
+      "letter_acc": 1.0,
+      "words": 8,
+      "all_words_right": true
+    },
+    {
+      "sheet": "example_1 (10x10, Arial-like)",
+      "axis": "tilt_x",
+      "tilt_deg": 15,
+      "found": true,
+      "letter_acc": 1.0,
+      "words": 8,
+      "all_words_right": true
+    },
+    {
+      "sheet": "example_1 (10x10, Arial-like)",
+      "axis": "tilt_x",
+      "tilt_deg": 20,
+      "found": true,
+      "letter_acc": 1.0,
+      "words": 8,
+      "all_words_right": true
+    },
+    {
+      "sheet": "example_1 (10x10, Arial-like)",
+      "axis": "tilt_x",
+      "tilt_deg": 25,
+      "found": true,
+      "letter_acc": 1.0,
+      "words": 8,
+      "all_words_right": true
+    },
+    {
+      "sheet": "example_1 (10x10, Arial-like)",
+      "axis": "tilt_x",
+      "tilt_deg": 30,
+      "found": true,
+      "letter_acc": 0.99,
+      "words": 8,
+      "all_words_right": true
+    },
+    {
+      "sheet": "example_1 (10x10, Arial-like)",
+      "axis": "tilt_x",
+      "tilt_deg": 35,
+      "found": true,
+      "letter_acc": 1.0,
+      "words": 8,
+      "all_words_right": true
+    },
+    {
+      "sheet": "example_1 (10x10, Arial-like)",
+      "axis": "tilt_x",
+      "tilt_deg": 40,
+      "found": true,
+      "letter_acc": 1.0,
+      "words": 8,
+      "all_words_right": true
+    },
+    {
+      "sheet": "example_1 (10x10, Arial-like)",
+      "axis": "tilt_x",
+      "tilt_deg": 45,
+      "found": true,
+      "letter_acc": 0.98,
+      "words": 8,
+      "all_words_right": true
+    },
+    {
+      "sheet": "example_1 (10x10, Arial-like)",
+      "axis": "tilt_x",
+      "tilt_deg": 50,
+      "found": true,
+      "letter_acc": 1.0,
+      "words": 8,
+      "all_words_right": true
+    },
+    {
+      "sheet": "example_1 (10x10, Arial-like)",
+      "axis": "tilt_x",
+      "tilt_deg": 55,
+      "found": true,
+      "letter_acc": 0.99,
+      "words": 8,
+      "all_words_right": true
+    },
+    {
+      "sheet": "example_1 (10x10, Arial-like)",
+      "axis": "tilt_x",
+      "tilt_deg": 60,
+      "found": true,
+      "letter_acc": 0.99,
+      "words": 8,
+      "all_words_right": true
+    },
+    {
+      "sheet": "example_1 (10x10, Arial-like)",
+      "axis": "tilt_x",
+      "tilt_deg": 65,
+      "found": true,
+      "letter_acc": 0.95,
+      "words": 7,
+      "all_words_right": false
+    },
+    {
+      "sheet": "example_1 (10x10, Arial-like)",
+      "axis": "tilt_x",
+      "tilt_deg": 70,
+      "found": false,
+      "letter_acc": 0.0,
+      "words": 0,
+      "all_words_right": false
+    },
+    {
+      "sheet": "example_1 (10x10, Arial-like)",
+      "axis": "tilt_x",
+      "tilt_deg": 75,
+      "found": false,
+      "letter_acc": 0.0,
+      "words": 0,
+      "all_words_right": false
+    },
+    {
+      "sheet": "example_1 (10x10, Arial-like)",
+      "axis": "tilt_x",
+      "tilt_deg": 80,
+      "found": false,
+      "letter_acc": 0.0,
+      "words": 0,
+      "all_words_right": false
+    },
+    {
+      "sheet": "example_1 (10x10, Arial-like)",
+      "axis": "tilt_y",
+      "tilt_deg": 0,
+      "found": true,
+      "letter_acc": 1.0,
+      "words": 8,
+      "all_words_right": true
+    },
+    {
+      "sheet": "example_1 (10x10, Arial-like)",
+      "axis": "tilt_y",
+      "tilt_deg": 5,
+      "found": true,
+      "letter_acc": 1.0,
+      "words": 8,
+      "all_words_right": true
+    },
+    {
+      "sheet": "example_1 (10x10, Arial-like)",
+      "axis": "tilt_y",
+      "tilt_deg": 10,
+      "found": true,
+      "letter_acc": 1.0,
+      "words": 8,
+      "all_words_right": true
+    },
+    {
+      "sheet": "example_1 (10x10, Arial-like)",
+      "axis": "tilt_y",
+      "tilt_deg": 15,
+      "found": true,
+      "letter_acc": 1.0,
+      "words": 8,
+      "all_words_right": true
+    },
+    {
+      "sheet": "example_1 (10x10, Arial-like)",
+      "axis": "tilt_y",
+      "tilt_deg": 20,
+      "found": true,
+      "letter_acc": 1.0,
+      "words": 8,
+      "all_words_right": true
+    },
+    {
+      "sheet": "example_1 (10x10, Arial-like)",
+      "axis": "tilt_y",
+      "tilt_deg": 25,
+      "found": true,
+      "letter_acc": 1.0,
+      "words": 8,
+      "all_words_right": true
+    },
+    {
+      "sheet": "example_1 (10x10, Arial-like)",
+      "axis": "tilt_y",
+      "tilt_deg": 30,
+      "found": true,
+      "letter_acc": 1.0,
+      "words": 8,
+      "all_words_right": true
+    },
+    {
+      "sheet": "example_1 (10x10, Arial-like)",
+      "axis": "tilt_y",
+      "tilt_deg": 35,
+      "found": true,
+      "letter_acc": 1.0,
+      "words": 8,
+      "all_words_right": true
+    },
+    {
+      "sheet": "example_1 (10x10, Arial-like)",
+      "axis": "tilt_y",
+      "tilt_deg": 40,
+      "found": true,
+      "letter_acc": 0.98,
+      "words": 8,
+      "all_words_right": true
+    },
+    {
+      "sheet": "example_1 (10x10, Arial-like)",
+      "axis": "tilt_y",
+      "tilt_deg": 45,
+      "found": true,
+      "letter_acc": 1.0,
+      "words": 8,
+      "all_words_right": true
+    },
+    {
+      "sheet": "example_1 (10x10, Arial-like)",
+      "axis": "tilt_y",
+      "tilt_deg": 50,
+      "found": true,
+      "letter_acc": 0.99,
+      "words": 8,
+      "all_words_right": true
+    },
+    {
+      "sheet": "example_1 (10x10, Arial-like)",
+      "axis": "tilt_y",
+      "tilt_deg": 55,
+      "found": true,
+      "letter_acc": 1.0,
+      "words": 8,
+      "all_words_right": true
+    },
+    {
+      "sheet": "example_1 (10x10, Arial-like)",
+      "axis": "tilt_y",
+      "tilt_deg": 60,
+      "found": true,
+      "letter_acc": 1.0,
+      "words": 8,
+      "all_words_right": true
+    },
+    {
+      "sheet": "example_1 (10x10, Arial-like)",
+      "axis": "tilt_y",
+      "tilt_deg": 65,
+      "found": true,
+      "letter_acc": 0.96,
+      "words": 7,
+      "all_words_right": false
+    },
+    {
+      "sheet": "example_1 (10x10, Arial-like)",
+      "axis": "tilt_y",
+      "tilt_deg": 70,
+      "found": false,
+      "letter_acc": 0.0,
+      "words": 0,
+      "all_words_right": false
+    },
+    {
+      "sheet": "example_1 (10x10, Arial-like)",
+      "axis": "tilt_y",
+      "tilt_deg": 75,
+      "found": false,
+      "letter_acc": 0.0,
+      "words": 0,
+      "all_words_right": false
+    },
+    {
+      "sheet": "example_1 (10x10, Arial-like)",
+      "axis": "tilt_y",
+      "tilt_deg": 80,
+      "found": false,
+      "letter_acc": 0.0,
+      "words": 0,
+      "all_words_right": false
+    },
+    {
+      "sheet": "generated 12x12 (segoeuib (for Inter Bold))",
+      "axis": "tilt_x",
+      "tilt_deg": 0,
+      "found": true,
+      "letter_acc": 1.0,
+      "words": 8,
+      "all_words_right": true
+    },
+    {
+      "sheet": "generated 12x12 (segoeuib (for Inter Bold))",
+      "axis": "tilt_x",
+      "tilt_deg": 5,
+      "found": true,
+      "letter_acc": 1.0,
+      "words": 8,
+      "all_words_right": true
+    },
+    {
+      "sheet": "generated 12x12 (segoeuib (for Inter Bold))",
+      "axis": "tilt_x",
+      "tilt_deg": 10,
+      "found": true,
+      "letter_acc": 1.0,
+      "words": 8,
+      "all_words_right": true
+    },
+    {
+      "sheet": "generated 12x12 (segoeuib (for Inter Bold))",
+      "axis": "tilt_x",
+      "tilt_deg": 15,
+      "found": true,
+      "letter_acc": 1.0,
+      "words": 8,
+      "all_words_right": true
+    },
+    {
+      "sheet": "generated 12x12 (segoeuib (for Inter Bold))",
+      "axis": "tilt_x",
+      "tilt_deg": 20,
+      "found": true,
+      "letter_acc": 1.0,
+      "words": 8,
+      "all_words_right": true
+    },
+    {
+      "sheet": "generated 12x12 (segoeuib (for Inter Bold))",
+      "axis": "tilt_x",
+      "tilt_deg": 25,
+      "found": true,
+      "letter_acc": 1.0,
+      "words": 8,
+      "all_words_right": true
+    },
+    {
+      "sheet": "generated 12x12 (segoeuib (for Inter Bold))",
+      "axis": "tilt_x",
+      "tilt_deg": 30,
+      "found": true,
+      "letter_acc": 1.0,
+      "words": 8,
+      "all_words_right": true
+    },
+    {
+      "sheet": "generated 12x12 (segoeuib (for Inter Bold))",
+      "axis": "tilt_x",
+      "tilt_deg": 35,
+      "found": true,
+      "letter_acc": 1.0,
+      "words": 8,
+      "all_words_right": true
+    },
+    {
+      "sheet": "generated 12x12 (segoeuib (for Inter Bold))",
+      "axis": "tilt_x",
+      "tilt_deg": 40,
+      "found": true,
+      "letter_acc": 0.9931,
+      "words": 8,
+      "all_words_right": true
+    },
+    {
+      "sheet": "generated 12x12 (segoeuib (for Inter Bold))",
+      "axis": "tilt_x",
+      "tilt_deg": 45,
+      "found": true,
+      "letter_acc": 1.0,
+      "words": 8,
+      "all_words_right": true
+    },
+    {
+      "sheet": "generated 12x12 (segoeuib (for Inter Bold))",
+      "axis": "tilt_x",
+      "tilt_deg": 50,
+      "found": true,
+      "letter_acc": 0.9931,
+      "words": 8,
+      "all_words_right": true
+    },
+    {
+      "sheet": "generated 12x12 (segoeuib (for Inter Bold))",
+      "axis": "tilt_x",
+      "tilt_deg": 55,
+      "found": true,
+      "letter_acc": 0.9861,
+      "words": 8,
+      "all_words_right": true
+    },
+    {
+      "sheet": "generated 12x12 (segoeuib (for Inter Bold))",
+      "axis": "tilt_x",
+      "tilt_deg": 60,
+      "found": true,
+      "letter_acc": 0.9792,
+      "words": 8,
+      "all_words_right": true
+    },
+    {
+      "sheet": "generated 12x12 (segoeuib (for Inter Bold))",
+      "axis": "tilt_x",
+      "tilt_deg": 65,
+      "found": true,
+      "letter_acc": 0.9861,
+      "words": 8,
+      "all_words_right": true
+    },
+    {
+      "sheet": "generated 12x12 (segoeuib (for Inter Bold))",
+      "axis": "tilt_x",
+      "tilt_deg": 70,
+      "found": false,
+      "letter_acc": 0.0,
+      "words": 0,
+      "all_words_right": false
+    },
+    {
+      "sheet": "generated 12x12 (segoeuib (for Inter Bold))",
+      "axis": "tilt_x",
+      "tilt_deg": 75,
+      "found": false,
+      "letter_acc": 0.0,
+      "words": 0,
+      "all_words_right": false
+    },
+    {
+      "sheet": "generated 12x12 (segoeuib (for Inter Bold))",
+      "axis": "tilt_x",
+      "tilt_deg": 80,
+      "found": false,
+      "letter_acc": 0.0,
+      "words": 0,
+      "all_words_right": false
+    },
+    {
+      "sheet": "generated 12x12 (segoeuib (for Inter Bold))",
+      "axis": "tilt_y",
+      "tilt_deg": 0,
+      "found": true,
+      "letter_acc": 1.0,
+      "words": 8,
+      "all_words_right": true
+    },
+    {
+      "sheet": "generated 12x12 (segoeuib (for Inter Bold))",
+      "axis": "tilt_y",
+      "tilt_deg": 5,
+      "found": true,
+      "letter_acc": 1.0,
+      "words": 8,
+      "all_words_right": true
+    },
+    {
+      "sheet": "generated 12x12 (segoeuib (for Inter Bold))",
+      "axis": "tilt_y",
+      "tilt_deg": 10,
+      "found": true,
+      "letter_acc": 1.0,
+      "words": 8,
+      "all_words_right": true
+    },
+    {
+      "sheet": "generated 12x12 (segoeuib (for Inter Bold))",
+      "axis": "tilt_y",
+      "tilt_deg": 15,
+      "found": true,
+      "letter_acc": 1.0,
+      "words": 8,
+      "all_words_right": true
+    },
+    {
+      "sheet": "generated 12x12 (segoeuib (for Inter Bold))",
+      "axis": "tilt_y",
+      "tilt_deg": 20,
+      "found": true,
+      "letter_acc": 1.0,
+      "words": 8,
+      "all_words_right": true
+    },
+    {
+      "sheet": "generated 12x12 (segoeuib (for Inter Bold))",
+      "axis": "tilt_y",
+      "tilt_deg": 25,
+      "found": true,
+      "letter_acc": 1.0,
+      "words": 8,
+      "all_words_right": true
+    },
+    {
+      "sheet": "generated 12x12 (segoeuib (for Inter Bold))",
+      "axis": "tilt_y",
+      "tilt_deg": 30,
+      "found": true,
+      "letter_acc": 0.9931,
+      "words": 8,
+      "all_words_right": true
+    },
+    {
+      "sheet": "generated 12x12 (segoeuib (for Inter Bold))",
+      "axis": "tilt_y",
+      "tilt_deg": 35,
+      "found": true,
+      "letter_acc": 1.0,
+      "words": 8,
+      "all_words_right": true
+    },
+    {
+      "sheet": "generated 12x12 (segoeuib (for Inter Bold))",
+      "axis": "tilt_y",
+      "tilt_deg": 40,
+      "found": true,
+      "letter_acc": 1.0,
+      "words": 8,
+      "all_words_right": true
+    },
+    {
+      "sheet": "generated 12x12 (segoeuib (for Inter Bold))",
+      "axis": "tilt_y",
+      "tilt_deg": 45,
+      "found": true,
+      "letter_acc": 1.0,
+      "words": 8,
+      "all_words_right": true
+    },
+    {
+      "sheet": "generated 12x12 (segoeuib (for Inter Bold))",
+      "axis": "tilt_y",
+      "tilt_deg": 50,
+      "found": true,
+      "letter_acc": 1.0,
+      "words": 8,
+      "all_words_right": true
+    },
+    {
+      "sheet": "generated 12x12 (segoeuib (for Inter Bold))",
+      "axis": "tilt_y",
+      "tilt_deg": 55,
+      "found": true,
+      "letter_acc": 1.0,
+      "words": 8,
+      "all_words_right": true
+    },
+    {
+      "sheet": "generated 12x12 (segoeuib (for Inter Bold))",
+      "axis": "tilt_y",
+      "tilt_deg": 60,
+      "found": true,
+      "letter_acc": 1.0,
+      "words": 8,
+      "all_words_right": true
+    },
+    {
+      "sheet": "generated 12x12 (segoeuib (for Inter Bold))",
+      "axis": "tilt_y",
+      "tilt_deg": 65,
+      "found": true,
+      "letter_acc": 0.9931,
+      "words": 7,
+      "all_words_right": false
+    },
+    {
+      "sheet": "generated 12x12 (segoeuib (for Inter Bold))",
+      "axis": "tilt_y",
+      "tilt_deg": 70,
+      "found": false,
+      "letter_acc": 0.0,
+      "words": 0,
+      "all_words_right": false
+    },
+    {
+      "sheet": "generated 12x12 (segoeuib (for Inter Bold))",
+      "axis": "tilt_y",
+      "tilt_deg": 75,
+      "found": false,
+      "letter_acc": 0.0,
+      "words": 0,
+      "all_words_right": false
+    },
+    {
+      "sheet": "generated 12x12 (segoeuib (for Inter Bold))",
+      "axis": "tilt_y",
+      "tilt_deg": 80,
+      "found": false,
+      "letter_acc": 0.0,
+      "words": 0,
+      "all_words_right": false
+    }
+  ]
+}

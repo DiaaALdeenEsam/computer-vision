@@ -1,0 +1,53 @@
+{
+  "scenes": 360,
+  "scenes_grid_partly_outside_frame": 38,
+  "rejected_when_partly_outside": 0.8421,
+  "scenes_grid_visible": 322,
+  "detection_rate": 1.0,
+  "size_accuracy": 1.0,
+  "size_accuracy_by_grid": {
+    "8": 1.0,
+    "10": 1.0,
+    "12": 1.0,
+    "14": 1.0,
+    "16": 1.0
+  },
+  "size_accuracy_by_tilt": {
+    "0.0": 1.0,
+    "0.2": 1.0,
+    "0.4": 1.0
+  },
+  "size_accuracy_by_fill": {
+    "0.4": 1.0,
+    "0.65": 1.0,
+    "0.95": 1.0
+  },
+  "corner_error_px": {
+    "lines": {
+      "mean": 0.321,
+      "median": 0.306,
+      "max": 0.621,
+      "n": 322
+    },
+    "subpix": {
+      "mean": 2.212,
+      "median": 2.186,
+      "max": 4.875,
+      "n": 82
+    },
+    "none": {
+      "mean": 1.378,
+      "median": 1.381,
+      "max": 2.509,
+      "n": 82
+    }
+  },
+  "time_ms": {
+    "mean": 19.136,
+    "median": 18.925,
+    "max": 25.62,
+    "n": 322
+  },
+  "false_positive_rate": 0.0,
+  "failures": []
+}

@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>حالة المشروع: Real-Time AR Word Search Solver</title>
+<style>
+  @page {
+    size: A4;
+    margin: 11mm 10mm 14mm 10mm;
+    @bottom-center {
+      content: "صفحة " counter(page) " من " counter(pages);
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      font-size: 8.5pt;
+      color: #667;
+    }
+    @bottom-left {
+      content: "AR Word Search: project status, 2026-12-15";
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      font-size: 7.5pt;
+      color: #99a;
+    }
+  }
+  @page cover { @bottom-center { content: none; } @bottom-left { content: none; } }
+
+  :root {
+    --ink: #1d2433; --muted: #5b6475; --line: #c9cfdb; --zebra: #f3f5f9;
+    --head: #1f3a5f; --accent: #2b6cb0;
+    --ok: #1e8e3e; --ok-bg: #e6f4ea; --part: #c26a00; --part-bg: #fff1dc;
+    --miss: #c5221f; --miss-bg: #fce8e6;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    color: var(--ink); font-size: 9.6pt; line-height: 1.5; margin: 0;
+  }
+  h1, h2, h3 { color: var(--head); line-height: 1.3; break-after: avoid; page-break-after: avoid; }
+  h2 {
+    font-size: 14pt; margin: 0 0 6px; padding: 4px 10px 5px;
+    border-right: 5px solid var(--accent); background: #eef3fa;
+  }
+  h3 { font-size: 11.5pt; margin: 14px 0 6px; }
+  p { margin: 4px 0 8px; text-align: justify; }
+  section { margin-top: 16px; }
+  .cover { break-after: page; page-break-after: always; }
+  section.pb { break-before: page; page-break-before: always; margin-top: 0; }
+  section.cont { break-before: auto; page-break-before: auto; margin-top: 18px; }
+
+  code, .mono {
+    font-family: Consolas, "Cascadia Mono", "Courier New", monospace;
+    font-size: 0.9em; direction: ltr; unicode-bidi: isolate;
+    background: #f1f3f7; border-radius: 3px; padding: 0 3px; white-space: nowrap;
+  }
+  td code { white-space: normal; overflow-wrap: anywhere; font-size: 0.86em; }
+  .en { direction: ltr; unicode-bidi: isolate; }
+  .num { direction: ltr; unicode-bidi: isolate; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  table { width: 100%; border-collapse: collapse; margin: 5px 0 10px; font-size: 7.9pt; line-height: 1.36; }
+  thead { display: table-header-group; }
+  th, td { border: 1px solid var(--line); padding: 3px 4px; vertical-align: top; text-align: right; }
+  th { background: var(--head); color: #fff; font-weight: 600; font-size: 8.2pt; }
+  tbody tr:nth-child(even) td { background: var(--zebra); }
+  tr { break-inside: avoid; page-break-inside: avoid; }
+  table.req col.c-req { width: 19%; } table.req col.c-st { width: 6.5%; }
+  table.req col.c-where { width: 16%; } table.req col.c-how { width: 23.5%; }
+  table.req col.c-ev { width: 21%; } table.req col.c-gap { width: 14%; }
+  td.st { text-align: center; }
+  .small { font-size: 8.2pt; color: var(--muted); }
+  q { quotes: "«" "»"; font-weight: 600; }
+
+  .badge {
+    display: inline-block; min-width: 22px; padding: 1px 5px; border-radius: 10px;
+    font-weight: 700; font-size: 9.5pt; text-align: center; line-height: 1.35;
+    font-family: "Segoe UI Symbol", "Segoe UI", Arial, sans-serif;
+  }
+  .ok   { color: var(--ok);   background: var(--ok-bg);   border: 1px solid #a8dab5; }
+  .part { color: var(--part); background: var(--part-bg); border: 1px solid #f3c98b; }
+  .miss { color: var(--miss); background: var(--miss-bg); border: 1px solid #f2b8b5; }
+  .flag {
+    display: inline-block; font-size: 7.6pt; font-weight: 700; color: #7a4b00;
+    background: #ffe9b3; border: 1px solid #f0c460; border-radius: 3px; padding: 0 4px;
+  }
+
+  .box { border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; margin: 8px 0 12px; background: #fafbfd; }
+  .box.warn { border-color: #f0c460; background: #fffaf0; }
+  .box.bad { border-color: #f2b8b5; background: #fff6f5; }
+
+  /* cover */
+  .cover { page: cover; height: 268mm; display: flex; flex-direction: column; }
+  .cover .uni { text-align: center; color: var(--head); margin-top: 6mm; }
+  .cover .uni b { font-size: 15pt; display: block; }
+  .cover .uni span { font-size: 10.5pt; color: var(--muted); display: block; }
+  .cover .rule { height: 3px; background: var(--accent); margin: 10px 0 0; }
+  .cover .title { text-align: center; margin-top: 22mm; }
+  .cover .title .kicker { letter-spacing: 3px; font-size: 9.5pt; color: var(--accent); font-weight: 700; direction: ltr; }
+  .cover .title h1 { font-size: 30pt; margin: 6px 0 4px; direction: ltr; }
+  .cover .title .sub { font-size: 16pt; color: var(--accent); }
+  .cover .meta { text-align: center; margin-top: 8mm; color: var(--muted); font-size: 10.5pt; }
+  .cover .summary { margin-top: 14mm; }
+  .cover .summary p { font-size: 10.5pt; line-height: 1.75; }
+  .counts { display: flex; gap: 10px; justify-content: center; margin: 12px 0 6px; direction: rtl; }
+  .counts div { border: 1px solid var(--line); border-radius: 8px; padding: 6px 14px; text-align: center; min-width: 92px; }
+  .counts div b { font-size: 18pt; display: block; line-height: 1.2; }
+  .counts .c-ok b { color: var(--ok); } .counts .c-part b { color: var(--part); } .counts .c-miss b { color: var(--miss); }
+  .cover .foot { margin-top: auto; text-align: center; font-size: 8.5pt; color: var(--muted); }
+
+  /* pipeline diagram */
+  .pipe { direction: ltr; display: flex; align-items: stretch; justify-content: center; gap: 0; margin: 14px 0 6px; }
+  .pipe .node {
+    border: 2px solid var(--head); border-radius: 8px; padding: 7px 6px; width: 104px; text-align: center;
+    background: #fff; font-size: 8.4pt; line-height: 1.35;
+  }
+  .pipe .node b { display: block; font-size: 11pt; color: var(--head); }
+  .pipe .node .t { display: block; color: var(--ink); font-weight: 600; margin-bottom: 3px; }
+  .pipe .node code { font-size: 7.6pt; white-space: normal; background: #eef3fa; }
+  .pipe .node.cam { border-style: dashed; }
+  .pipe .arrow { align-self: center; font-size: 17pt; color: var(--accent); padding: 0 3px; }
+  .states { direction: ltr; display: flex; justify-content: center; gap: 6px; margin: 6px 0 4px; font-size: 8.5pt; }
+  .states span { border-radius: 4px; padding: 2px 8px; color: #fff; font-weight: 700; }
+</style>
+</head>
+<body>
+
+<!-- ============================================================ 1. COVER -->
+<div class="cover">
+  <div class="uni">
+    <b>جامعة دمشق</b>
+    <span>كلية الهندسة المعلوماتية، قسم الذكاء الصنعي</span>
+    <span>مقرر الرؤية الحاسوبية <span class="en">(Computer Vision)</span></span>
+  </div>
+  <div class="rule"></div>
+  <div class="title">
+    <div class="kicker">COMPUTER VISION COURSE PROJECT</div>
+    <h1>Real-Time AR Word Search Solver</h1>
+    <div class="sub">وثيقة حالة المشروع: المواصفة مقابل ما هو منفَّذ فعلاً</div>
+  </div>
+  <div class="meta">
+    التاريخ: <span class="num">2026-12-15</span>، آخر commit: <code>544e8bc</code> (الفرع <code>status-gaps</code>)، الجهاز: <span class="en">AMD Ryzen 7 7435HS, Windows 11, Python 3.13.3, OpenCV 5.1.0</span>
+  </div>
+
+  <div class="summary">
+    <div class="counts">
+      <div class="c-ok"><b>44</b>✔ منجز</div>
+      <div class="c-part"><b>6</b>⚠ جزئي</div>
+      <div class="c-miss"><b>4</b>✖ ناقص</div>
+    </div>
+    <p class="small" style="text-align:center">العدّ يشمل القواعد العامة والمهام الإلزامية <span class="en">T1–T5</span> وقائمة التسليمات (<span class="num">54</span> بنداً)، ولا يشمل المهام الاختيارية <span class="en">T6/B1/B2</span> (كلها غير منفذة).</p>
+    <div class="box">
+      <p><b>الخلاصة.</b> المهام الإلزامية الخمس <span class="en">T1–T5</span> منفّذة في الحزمة <code>ar_wordsearch</code> بخوارزميات <span class="en">Classical CV</span> فقط، وتعمل من البداية إلى النهاية على فيديو مصوَّر بالهاتف: <span class="num">SEARCH → TRACK</span> في <span class="num">0.57 s</span>، و<span class="num">8/9</span> كلمات (الكلمة التاسعة ROBOT غير موجودة في الشبكة أصلاً)، و<span class="num">29.4 FPS</span> وسيطاً مع العرض.</p>
+      <p><b>منذ الإصدار الأول لهذه الوثيقة</b> (سبعة commits على الفرع <code>status-gaps</code>): قيس أثر كل فلتر على <b>دقة القراءة</b>، واختُبر <code>--mirror</code> آلياً (وأُصلح خطأ كلمة كاذبة على صورة معكوسة)، وصارت التجارب كلها تعمل على Windows (<code>--font</code>، وتجربة T5 تعمل الآن بذروة <span class="num">175 MB</span>)، وأُضيفت <span class="num">22</span> اختباراً للـ HUD، وأداة لقياس الدقة على الـ Snapshots. الاختبارات <span class="num">157/158</span> ناجحة؛ الفاشل الوحيد <code>test_paper_replaced</code> سببه قوالب Windows (انظر T4.5). <b>النواقص الأهم:</b> لا Snapshots ولا تشغيل على كاميرا حيّة مع ورقة، والتقرير PDF وفيديو العرض غير منجزين، و<code>AI_LOG.md</code> فيه فراغات.</p>
+    </div>
+  </div>
+  <div class="foot">طريقة الإعداد: كل رقم في هذه الوثيقة مقروء من ملف في <code>results/</code> أو مقاس اليوم على هذا الجهاز، ومصدره مذكور بجانبه.<br>الرمز <span class="flag">README≠results</span> يعني أن الرقم في README كان يختلف عن ملف النتائج؛ كل هذه الأرقام حُدِّثت في README في هذا الفرع.</div>
+</div>
+
+<!-- ============================================================ 2. PIPELINE -->
+<section>
+  <h2>1. نظرة عامة على الـ Pipeline</h2>
+  <p>كل Frame يمر بالمراحل التالية بالترتيب. الكشف (T2) يعمل على نسخة مصغَّرة بعرض <span class="num">640 px</span>، والقراءة (T3) تعمل على الـ Frame الكامل. بعد أن تُقرأ الورقة، تكتفي آلة الحالات (T4) بالتتبّع بالـ Optical Flow ولا تعيد الكشف إلا عند الحاجة.</p>
+  <div class="pipe">
+    <div class="node cam"><b>Camera</b><span class="t">كاميرا / فيديو / صور</span><code>video_source.py</code></div>
+    <div class="arrow">➜</div>
+    <div class="node"><b>T1</b><span class="t">Preprocessing</span><code>preprocess.py</code><br><code>timing.py</code></div>
+    <div class="arrow">➜</div>
+    <div class="node"><b>T2</b><span class="t">Grid + Homography</span><code>grid.py</code></div>
+    <div class="arrow">➜</div>
+    <div class="node"><b>T3</b><span class="t">Letters + Search</span><code>reader.py</code><br><code>search.py</code> <code>solver.py</code></div>
+    <div class="arrow">➜</div>
+    <div class="node"><b>T4</b><span class="t">Tracking</span><code>tracker.py</code></div>
+    <div class="arrow">➜</div>
+    <div class="node"><b>T5</b><span class="t">AR Overlay</span><code>ar.py</code><br><code>hud.py</code></div>
+  </div>
+  <p class="small" style="text-align:center">الربط كله في <code>app.py: run()</code>، ونقطة الدخول <code>__main__.py</code>: <code>python -m ar_wordsearch --source 0 --words words.txt</code></p>
+  <div class="states">
+    <span style="background:#e0a800">SEARCH</span>➜<span style="background:#0096c7">LOCK</span>➜<span style="background:#b5179e">READ</span>➜<span style="background:#1e8e3e">TRACK</span>➜<span style="background:#c5221f">LOST</span>
+  </div>
+  <p class="small" style="text-align:center">الحالات الخمس في <code>tracker.py: State</code>. من LOST يعود النظام إلى TRACK (الورقة نفسها) أو READ (ورقة أخرى) أو SEARCH (بعد <span class="num">30</span> Frame).</p>
+
+  <h3>دليل قراءة الجداول</h3>
+  <table>
+    <thead><tr><th style="width:14%">الرمز</th><th>المعنى</th></tr></thead>
+    <tbody>
+      <tr><td class="st"><span class="badge ok">✔</span></td><td>منجز: الكود موجود ويوجد دليل مقاس (اختبار ناجح أو رقم في ملف نتائج).</td></tr>
+      <tr><td class="st"><span class="badge part">⚠</span></td><td>جزئي: المواصفة تطلب أكثر مما نُفِّذ أو قيس (مثلاً قياس بديل، أو دليل مصطنع فقط حيث يُطلب قياس حي، أو اختبار فاشل).</td></tr>
+      <tr><td class="st"><span class="badge miss">✖</span></td><td>ناقص: غير منفَّذ أو بلا أي دليل.</td></tr>
+    </tbody>
+  </table>
+  <p>عمود <b>WHERE</b> يذكر الملف والدالة ورقم السطر (<span class="en">L</span>) في الـ commit <code>2ef7004</code> (في هذا الفرع تغيّرت أسطر قليلة في <code>solver.py</code> و<code>app.py</code> و<code>ar.py</code>، والأرقام بعدها قد تزيد 3–4 أسطر). عمود <b>HOW</b> كُتب بعد قراءة الكود نفسه، لا نقلاً عن README. عمود <b>EVIDENCE</b> يذكر اسم الاختبار أو التجربة والملف الذي أُخذ منه الرقم.</p>
+
+  <h3>حالة القياسات المستعملة</h3>
+  <table>
+    <thead><tr><th style="width:24%">الملف</th><th style="width:16%">تاريخ القياس</th><th>الحالة</th></tr></thead>
+    <tbody>
+      <tr><td><code>results/t1_summary.json</code> + CSV</td><td class="num">2026-12-15</td><td>أُعيد تشغيله في هذا الفرع، وفيه القسم الجديد <code>filters_reading</code> (دقة القراءة لكل فلتر) و<code>t1_filters_reading.csv</code>.</td></tr>
+      <tr><td><code>results/t2_summary.json</code> + CSV</td><td class="num">2026-12-15 02:40</td><td>صالح: <code>grid.py</code> لم يتغيّر بعده.</td></tr>
+      <tr><td><code>results/t3_summary.json</code> + CSV/PNG</td><td class="num">2026-12-15</td><td>أُعيد تشغيله دون أي تعديل يدوي. الخطوط المحجوزة على Windows تأتي من <code>experiments/fonts.py</code> (Segoe UI وCalibri وTrebuchet وCandara وBahnschrift وHershey)، وأسماؤها الحقيقية في <code>held_out_fonts_used</code>.</td></tr>
+      <tr><td><code>results/t4_summary.json</code></td><td class="num">2026-12-15</td><td>أُعيد تشغيله (≈ 5.5 دقائق). خط الورقة المولَّدة في <code>generated_sheet_font</code> (<code>segoeuib (for Inter Bold)</code>).</td></tr>
+      <tr><td><code>results/t5_summary.json</code></td><td class="num">2026-12-15</td><td><b>جديد.</b> كان يفشل بـ <code>ArrayMemoryError</code>؛ صارت الـ Frames تُولَّد عند الحاجة، فبلغت ذروة الذاكرة <span class="num">175 MB</span> (مقاسة).</td></tr>
+      <tr><td><code>results/snapshots_eval.csv/json</code></td><td>غير موجود</td><td>الأداة <code>experiments/eval_snapshots.py</code> جاهزة ومختبرة، لكن المجلد <code>snapshots/example_1/</code> <b>غير موجود على القرص</b>، فلم تُشغَّل على صور حقيقية.</td></tr>
+      <tr><td><code>results/perf_*.json</code></td><td class="num">00:55 … 16:37</td><td>خمسة على الكاميرا (لم تخرج من SEARCH)، وواحد على فيديو الهاتف (TRACK)، وقياس <code>perf_20261215_163711.json</code> على نسخة 1280×720 منه.</td></tr>
+      <tr><td><code>pytest</code></td><td class="num">2026-12-15</td><td><span class="num">158</span> اختباراً: <span class="num">157</span> ناجحاً و<span class="num">1</span> فاشل.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============================================================ 3. GENERAL RULES -->
+<section>
+  <h2>2. القواعد العامة <span class="en">(General Rules)</span></h2>
+  <table class="req">
+    <colgroup><col class="c-req"><col class="c-st"><col class="c-where"><col class="c-how"><col class="c-ev"><col class="c-gap"></colgroup>
+    <thead><tr><th>المتطلب</th><th>الحالة</th><th>WHERE</th><th>HOW</th><th>EVIDENCE</th><th>GAP</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><b>G1</b> <q>Classical Computer Vision فقط، لا ML ولا DL في أي مهمة</q></td>
+        <td class="st"><span class="badge ok">✔</span></td>
+        <td>كل الحزمة <code>ar_wordsearch/</code></td>
+        <td>القراءة بالـ NCC مع قوالب، والكشف بالـ contours والـ projection profiles، والتتبّع بالـ LK + RANSAC. لا يوجد أي تدريب ولا مصنِّف.</td>
+        <td>فحص الـ imports اليوم: الحزمة تستورد <code>cv2</code> و<code>numpy</code> ومكتبات Python القياسية فقط. البحث عن <code>sklearn|torch|tensorflow|keras|tesseract|easyocr|cv2.ml|cv2.dnn|KNearest|SVM</code> في <code>ar_wordsearch tools experiments tests</code> = لا نتائج.</td>
+        <td>لا شيء.</td>
+      </tr>
+      <tr>
+        <td><b>G2</b> <q>حروف كبيرة داخل إطار أسود، حجم 8×8 إلى 16×16 غير معلوم، العنوان وقائمة الكلمات تُهمَل</q></td>
+        <td class="st"><span class="badge ok">✔</span></td>
+        <td><code>grid.py: GridConfig L76</code>، <code>estimate_count() L205</code>، <code>GridDetector.detect() L280</code></td>
+        <td>كل حجم من 8 إلى 16 (وهوامش من 0 إلى 0.5 خلية) يُجرَّب على الـ profile. المرشَّح المختار هو الأكثر انتظاماً، لا الأكبر، لذلك تُهمَل حافة الورقة التي تحوي العنوان والكلمات.</td>
+        <td><code>t2_summary.json</code>: <span class="num">size_accuracy = 1.0</span> لكل من 8 و10 و12 و14 و16 (<span class="num">322</span> مشهداً). اختبار <code>test_non_square_grid</code> ناجح.</td>
+        <td>المشاهد مصطنعة. يجب التأكد على ورقة مطبوعة.</td>
+      </tr>
+      <tr>
+        <td><b>G3</b> <q>الكلمات من ملف نصي، كلمة في كل سطر (5–10)، قد تحوي كلمة غير موجودة، البحث في 8 اتجاهات</q></td>
+        <td class="st"><span class="badge ok">✔</span></td>
+        <td><code>search.py: load_words() L59</code>، <code>WordSearch.find_exact() L104</code></td>
+        <td>تحويل إلى حروف كبيرة وإبقاء A–Z فقط، وتخطّي السطور الفارغة وسطور <code>#</code>. البحث في 4 اتجاهات أمامية للكلمة ومعكوسها، أي 8 اتجاهات.</td>
+        <td><code>test_load_words</code> و<code>test_eight_directions</code> ناجحان. <code>perf_20261215_160944.json</code>: <span class="num">8</span> كلمات found، وROBOT <span class="en">not_found</span> (غير موجودة فعلاً).</td>
+        <td>لا شيء.</td>
+      </tr>
+      <tr>
+        <td><b>G4</b> <q>Python وOpenCV وNumPy، ممنوع مكتبات جاهزة تقرأ الحروف أو تكشف الشبكة</q></td>
+        <td class="st"><span class="badge ok">✔</span></td>
+        <td><code>requirements.txt</code></td>
+        <td>المكتبات: <span class="en">numpy, opencv-python, pytest</span> (للاختبارات)، و<span class="en">pillow</span> لرسم القوالب من الخطوط فقط في <code>tools/</code> و<code>experiments/</code>.</td>
+        <td><code>requirements.txt</code>. فحص الـ imports: <span class="en">PIL</span> موجود فقط في <code>tools/make_templates.py</code> و<code>experiments/make_test_sheet.py</code>.</td>
+        <td>الإصدارات غير مثبّتة (<code>&gt;=</code>)، والمثبّت هنا <span class="en">OpenCV 5.1.0</span>.</td>
+      </tr>
+      <tr>
+        <td><b>G5</b> <q>يعمل بأمر واحد على كاميرا حية أو فيديو 1280×720 بسرعة ≥ 15 FPS (Median)</q></td>
+        <td class="st"><span class="badge ok">✔</span></td>
+        <td><code>__main__.py: main() L41</code>، <code>app.py: run() L160</code>، <code>timing.py: FPSCounter L12</code></td>
+        <td>أمر واحد. الـ FPS هو وسيط زمن الـ Frame (<code>np.median</code>) ويُحفظ في <code>results/perf_*.json</code>.</td>
+        <td><b>اليوم:</b> الأمر الواحد على فيديو <span class="num">1280×720</span> (نسخة أفقية من فيديو الهاتف) مع <code>--no-display</code>: <b><span class="num">39.52 FPS</span></b> وسيطاً (<span class="num">p10 35.78</span>) حتى TRACK (<code>perf_20261215_163711.json</code>). مع العرض: <span class="num">29.41 FPS</span> (<code>perf_…160944.json</code>، 720×1280). الكاميرا 1280×720: <span class="num">29.65–32.1 FPS</span>، لكن في SEARCH فقط.</td>
+        <td>لا يوجد قياس FPS على كاميرا حية أثناء READ/TRACK (القراءة نفسها <span class="num">45.7 ms</span>). يجب قياسه بورقة أمام الكاميرا.</td>
+      </tr>
+      <tr>
+        <td><b>G6</b> <q>استعمال AI Coding Assistants موثَّق في AI_LOG.md</q></td>
+        <td class="st"><span class="badge part">⚠</span></td>
+        <td><code>AI_LOG.md</code></td>
+        <td>لكل مهمة قسم فيه ما طُلب من Claude والمشاكل التي وُجدت وكيف حُلّت.</td>
+        <td>كل الأقسام الخمسة فيها <code>(fill in)</code> في بنود <span class="en">accepted / changed / verified</span>، ولا ذكر لإصلاحات B1–B5 ولا لـ <code>hud.py</code>.</td>
+        <td>إكمال ما قُبل وما رُفض وما تحقّقتم منه بأنفسكم لكل مهمة، وإضافة B1–B5 وHUD.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h3>فحص الـ imports (ملخص)</h3>
+  <table>
+    <thead><tr><th style="width:26%">المجلد</th><th>المكتبات الخارجية المستوردة</th></tr></thead>
+    <tbody>
+      <tr><td><code>ar_wordsearch/</code> (14 ملفاً)</td><td><code>cv2</code>, <code>numpy</code>، والباقي مكتبات قياسية: <span class="en">argparse, json, math, os, sys, time, dataclasses, enum, pathlib, collections, contextlib</span></td></tr>
+      <tr><td><code>tools/</code>, <code>experiments/</code></td><td><code>cv2</code>, <code>numpy</code>, <code>PIL</code> (رسم الحروف بخطوط TrueType فقط)</td></tr>
+      <tr><td><code>tests/</code></td><td><code>pytest</code>, <code>cv2</code>, <code>numpy</code></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============================================================ T1 -->
+<section class="pb">
+  <h2>3. T1: Video Pipeline and Preprocessing</h2>
+  <table class="req">
+    <colgroup><col class="c-req"><col class="c-st"><col class="c-where"><col class="c-how"><col class="c-ev"><col class="c-gap"></colgroup>
+    <thead><tr><th>المتطلب</th><th>الحالة</th><th>WHERE</th><th>HOW</th><th>EVIDENCE</th><th>GAP</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><b>T1.1</b> <q>Class واحد يقرأ من كاميرا أو فيديو أو مجلد صور بالـ Interface نفسه</q></td>
+        <td class="st"><span class="badge ok">✔</span></td>
+        <td><code>video_source.py: VideoSource L56</code>، <code>read() L196</code></td>
+        <td><code>read()</code> تعيد <code>(ok, frame)</code> لكل الأنواع: camera و video و images (مجلد أو صورة واحدة). على Windows تُجرَّب MSMF ثم DirectShow، وتُقاس سرعة الالتقاط.</td>
+        <td><code>test_image_folder_same_interface</code>، <code>test_video_file</code>، <code>test_missing_source</code>، و5 اختبارات <code>test_camera_*</code> و<code>test_backend_order</code>، كلها ناجحة.</td>
+        <td>لا شيء.</td>
+      </tr>
+      <tr>
+        <td><b>T1.2</b> <q>Loop تعرض الفيديو مع FPS Counter وزمن كل مرحلة</q></td>
+        <td class="st"><span class="badge ok">✔</span></td>
+        <td><code>timing.py: FPSCounter L12</code>، <code>StageTimer L56</code>، <code>app.py: run() L233–261</code></td>
+        <td>FPS = وسيط آخر 30 فترة. كل مرحلة داخل <code>with timer("name")</code>. الأزمنة تُعرض في وضع Debug (<code>d</code>) وتُحفظ في الـ JSON.</td>
+        <td><code>test_fps_counter_median</code> و<code>test_stage_timer</code> ناجحان. <code>perf_20261215_160944.json</code> فيه 15 مرحلة (مثلاً <span class="num">track 8.36 ms</span>، <span class="num">read 45.7 ms</span>).</td>
+        <td>لا شيء.</td>
+      </tr>
+      <tr>
+        <td><b>T1.3</b> <q>مفاتيح للخروج والإيقاف المؤقت وحفظ Snapshot</q></td>
+        <td class="st"><span class="badge part">⚠</span></td>
+        <td><code>app.py: run() L314–328</code></td>
+        <td><code>q</code>/<code>Esc</code> للخروج، و<code>Space</code>/<code>p</code> للإيقاف المؤقت (مع <code>reset_clock</code>)، و<code>s</code> يحفظ الـ Frame الخام في <code>snapshots/</code>.</td>
+        <td>مراجعة الكود. لا يوجد اختبار آلي للمفاتيح.</td>
+        <td>لا يوجد اختبار، و<code>s</code> لم يُستعمل قط (لا يوجد <code>snapshots/</code>). يجب تجربة المفاتيح الثلاثة وحفظ Snapshot.</td>
+      </tr>
+      <tr>
+        <td><b>T1.4</b> <q>كشف الشبكة على نسخة مصغَّرة، والـ Frame الكامل لقراءة الحروف</q></td>
+        <td class="st"><span class="badge ok">✔</span></td>
+        <td><code>preprocess.py: downscale() L29</code>، <code>Preprocessor.__call__() L244</code>، <code>grid.py: detect() L302–307</code></td>
+        <td>تصغير بـ <code>INTER_AREA</code> إلى <span class="num">640 px</span>. الـ candidates تُستخرج من <code>small_bin</code>، ثم تُقسَم الزوايا على <code>scale</code> وتُحسَّن على <code>full_gray</code>، والـ warp للقراءة من الصورة الكاملة.</td>
+        <td><code>test_downscale_keeps_aspect_and_scale</code> و<code>test_preprocessor_outputs</code> ناجحان. <code>perf_…160944.json</code>: <span class="num">downscale 1.91 ms</span>.</td>
+        <td>لا شيء.</td>
+      </tr>
+      <tr>
+        <td><b>T1.5</b> <q>قارنوا Gaussian وMedian وBilateral بقياس PSNR والزمن وأثرها على قراءة الحروف</q></td>
+        <td class="st"><span class="badge ok">✔</span></td>
+        <td><code>preprocess.py: denoise() L50</code>، <code>experiments/t1_preprocessing_experiment.py: exp_filters_reading()</code>، <code>read_letters()</code></td>
+        <td>ضجيج Gaussian (σ=15 و30) وSalt&amp;Pepper 5% بثلاث بذور، وكل فلتر بحجمين. PSNR والزمن وink-F1، و<b>دقة القراءة</b>: الفلتر على الصورة كلها ثم T2+T3، والحروف تقارَن بالشبكة الحقيقية (الورقة المولَّدة + المثالان).</td>
+        <td><code>t1_summary.json → filters_reading</code> و<code>t1_filters_reading.csv</code> (الجدول أدناه). <code>test_filters_reading_rows_for_every_noise_and_filter</code> و<code>test_clean_examples_are_read_exactly</code> ناجحان.</td>
+        <td>الفلتر في التطبيق يعمل على نسخة الكشف فقط، والقراءة على الـ Frame غير المفلتر؛ التجربة تقيس أثره لو طُبّق قبل القراءة.</td>
+      </tr>
+      <tr>
+        <td><b>T1.6</b> <q>قارنوا Otsu بالـ Adaptive Threshold على إضاءة غير متجانسة</q></td>
+        <td class="st"><span class="badge ok">✔</span></td>
+        <td><code>preprocess.py: binarize_otsu() L99</code>، <code>binarize_adaptive() L107</code>، <code>normalize_background() L88</code></td>
+        <td>أربع إضاءات (منتظمة، تدرّج، تدرّج+ظل، تدرّج قوي+ظل) × خمس طرق. الطريقة المعتمدة في التطبيق: Background Normalization (closing بقطر 31 ثم القسمة) ثم Otsu.</td>
+        <td><code>t1_summary.json</code> (thresholds_ink_f1). <code>test_adaptive_beats_otsu_under_uneven_light</code> ناجح.</td>
+        <td>القياس بـ ink-F1 فقط، كما في T1.5.</td>
+      </tr>
+      <tr>
+        <td><b>T1.7</b> <q>أضيفوا Motion Blur مصطنعاً</q></td>
+        <td class="st"><span class="badge ok">✔</span></td>
+        <td><code>preprocess.py: add_motion_blur() L194</code>، <code>blur_score() L126</code></td>
+        <td>نواة خط بطول من 1 إلى 25 px وبزاويتين. تُقاس الحدة (تباين الـ Laplacian) وink-F1. في T4 تُستعمل <code>edge_blur_ratio()</code> لرفض الـ Frames الضبابية.</td>
+        <td><code>t1_motion_blur.csv</code> و<code>t1_summary.json</code> (الجدول أدناه). <code>test_motion_blur_kernel_and_sharpness</code> ناجح.</td>
+        <td>لا شيء.</td>
+      </tr>
+      <tr>
+        <td><b>T1.8</b> <q>Live Testing: اعرضوا ورقة مطبوعة بدوران ومسافات وإضاءات مختلفة، واحفظوا نحو 10 Snapshots تقيسون عليها دقة القراءة</q></td>
+        <td class="st"><span class="badge miss">✖</span></td>
+        <td><code>experiments/eval_snapshots.py: evaluate_image()</code>، <code>main()</code>؛ <code>t1_…experiment.py --images</code>، <code>t2_…experiment.py --images</code></td>
+        <td>لكل صورة: T2+T3 ومقارنة الحروف بـ <code>example_1.grid.txt</code>: الشبكة، والأبعاد، ودقة الحروف، والكلمات الصحيحة/الكاذبة، والاتجاه، والـ blur، والخلايا الخاطئة مع top-3. المخرجات <code>results/snapshots_eval.csv/json</code>.</td>
+        <td>4 اختبارات في <code>test_eval_snapshots.py</code> ناجحة (منها صورة مقلوبة 180°). <b>لا توجد صور:</b> <code>snapshots/example_1/</code> غير موجود، فلا نتائج حقيقية. تقارير الكاميرا الخمسة: <span class="num">votes = 0</span>.</td>
+        <td>تصوير نحو 10 Snapshots لـ <code>example_1.png</code> مطبوعة، ثم <code>python experiments/eval_snapshots.py --images snapshots/example_1 --truth data/examples/example_1.grid.txt</code>، وتشغيل t1/t2 بـ <code>--images snapshots/</code>.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>T1: النتائج المقاسة <span class="small">(المصدر: <code>results/t1_summary.json</code>، ورقة مولَّدة 12×12)</span></h3>
+  <table>
+    <thead><tr><th>الضجيج</th><th>none</th><th>gaussian5</th><th>median3</th><th>bilateral5</th><th>bilateral9</th><th>الأفضل</th></tr></thead>
+    <tbody>
+      <tr><td>Gaussian σ=15 (PSNR dB / ink-F1)</td><td class="num">27.21 / 0.761</td><td class="num">21.88 / 0.789</td><td class="num">27.71 / 0.889</td><td class="num">29.40 / 0.938</td><td class="num">29.10 / 0.947</td><td>bilateral</td></tr>
+      <tr><td>Gaussian σ=30</td><td class="num">21.32 / 0.590</td><td class="num">20.53 / 0.767</td><td class="num">25.15 / 0.792</td><td class="num">24.78 / 0.881</td><td class="num">25.05 / 0.930</td><td>bilateral9</td></tr>
+      <tr><td>Salt &amp; Pepper 5%</td><td class="num">16.12 / 0.812</td><td class="num">20.79 / 0.633</td><td class="num">27.88 / 0.908</td><td class="num">16.13 / 0.826</td><td class="num">16.11 / 0.832</td><td>median3</td></tr>
+      <tr><td>الزمن على 1280×720 (ms)</td><td>–</td><td class="num">0.054</td><td class="num">0.112</td><td class="num">0.492</td><td class="num">3.411</td><td></td></tr>
+    </tbody>
+  </table>
+  <table>
+    <thead><tr><th>الإضاءة (ink-F1)</th><th>Otsu</th><th>Adaptive</th><th>CLAHE+Otsu</th><th>BG-norm+Otsu</th></tr></thead>
+    <tbody>
+      <tr><td>uniform</td><td class="num">0.993</td><td class="num">0.914</td><td class="num">0.993</td><td class="num">0.993</td></tr>
+      <tr><td>gradient</td><td class="num">0.353</td><td class="num">0.920</td><td class="num">0.488</td><td class="num">0.993</td></tr>
+      <tr><td>strong gradient + shadow</td><td class="num">0.236</td><td class="num">0.927</td><td class="num">0.266</td><td class="num">0.994</td></tr>
+      <tr><td>الزمن على 640×360 (ms)</td><td class="num">0.154</td><td class="num">0.159</td><td class="num">0.266</td><td class="num">3.018</td></tr>
+    </tbody>
+  </table>
+  <table>
+    <thead><tr><th>Motion blur (px)</th><th>1</th><th>3</th><th>5</th><th>9</th><th>15</th><th>25</th></tr></thead>
+    <tbody>
+      <tr><td>ink-F1</td><td class="num">0.914</td><td class="num">0.839</td><td class="num">0.781</td><td class="num">0.684</td><td class="num">0.581</td><td class="num">0.454</td></tr>
+      <tr><td>Sharpness (Laplacian var)</td><td class="num">3158</td><td class="num">1287</td><td class="num">925</td><td class="num">669</td><td class="num">542</td><td class="num">447</td></tr>
+    </tbody>
+  </table>
+  <h3 class="cont">T1.5: دقة القراءة لكل فلتر <span class="small">(<code>t1_summary.json → filters_reading</code>، % حروف صحيحة، متوسط 3 صور × 3 بذور)</span></h3>
+  <table>
+    <thead><tr><th>الضجيج</th><th>none</th><th>gaussian3</th><th>median3</th><th>median5</th><th>bilateral5</th><th>bilateral9</th><th>الأفضل</th></tr></thead>
+    <tbody>
+      <tr><td>بلا ضجيج</td><td class="num">97.69</td><td colspan="6" class="small">الورقة المولَّدة مرسومة بـ Hershey (ليس من القوالب): R→P وQ→O حتى دون ضجيج؛ المثالان <span class="num">100 %</span>.</td></tr>
+      <tr><td>Gaussian σ=15</td><td class="num">97.53</td><td class="num">96.53</td><td class="num">97.45</td><td class="num">93.75</td><td class="num">97.84</td><td class="num">98.46</td><td>bilateral9</td></tr>
+      <tr><td>Gaussian σ=30</td><td class="num">98.19</td><td class="num">96.99</td><td class="num">97.99</td><td class="num">94.21</td><td class="num">98.38</td><td class="num">98.69</td><td>bilateral9</td></tr>
+      <tr><td>Salt &amp; Pepper 5%</td><td class="num">96.46</td><td class="num">97.27</td><td class="num">97.76</td><td class="num">95.14</td><td class="num">96.27</td><td class="num">96.43</td><td>median3</td></tr>
+      </tbody>
+  </table>
+  <p class="small">0 كلمات كاذبة في كل الحالات. القارئ لا يتأثر كثيراً بالفلتر (يعيد الثنائية على الـ warp نفسه)، وmedian5 الأسوأ دائماً.</p>
+  <div class="box small"><span class="flag">README≠results</span> حُدِّث: أزمنة الفلاتر وink-F1 في README صارت من <code>t1_summary.json</code>، وجملة <q>T1 pipeline 95 FPS</q> (بلا ملف) استُبدلت بـ <span class="num">39.52 FPS</span> للتطبيق كاملاً (<code>perf_20261215_163711.json</code>).</div>
+</section>
+
+<!-- ============================================================ T2 -->
+<section>
+  <h2>4. T2: Grid Detection and Perspective Transform</h2>
+  <table class="req">
+    <colgroup><col class="c-req"><col class="c-st"><col class="c-where"><col class="c-how"><col class="c-ev"><col class="c-gap"></colgroup>
+    <thead><tr><th>المتطلب</th><th>الحالة</th><th>WHERE</th><th>HOW</th><th>EVIDENCE</th><th>GAP</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><b>T2.1</b> <q>استخرجوا الـ Contours واحتفظوا بالـ Convex Quadrilaterals فقط كـ Candidates</q></td>
+        <td class="st"><span class="badge ok">✔</span></td>
+        <td><code>grid.py: find_quad_candidates() L108</code></td>
+        <td><code>findContours(RETR_LIST)</code> (لتدخل الحافة الداخلية للإطار)، ثم <code>approxPolyDP(0.02·peri)</code>، ثم الإبقاء على ما له 4 رؤوس، وكان <code>isContourConvex</code>، ومساحته ≥ 1%. حتى 8 مرشحين.</td>
+        <td><code>test_detect_synthetic</code> ناجح. <code>t2_summary.json</code>: <span class="num">detection_rate = 1.0</span> (322 مشهداً).</td>
+        <td>لا شيء.</td>
+      </tr>
+      <tr>
+        <td><b>T2.2</b> <q>اختاروا الـ Candidate الذي يحوي صفوفاً وأعمدة منتظمة، لا الأكبر مساحة</q></td>
+        <td class="st"><span class="badge ok">✔</span></td>
+        <td><code>grid.py: GridDetector._evaluate() L236</code>، <code>detect() L290–297</code></td>
+        <td>كل مرشح يُفرد إلى <span class="num">384×384</span>، ويُقص الإطار (<code>trim_frame</code>)، ثم <code>estimate_count</code> على الصفوف والأعمدة. الدرجة = <code>min(rows_score, cols_score)</code> ويفوز الأعلى منها.</td>
+        <td><code>t2_summary.json</code>: <span class="num">size_accuracy 1.0</span> عند كل ميل (0، 0.2، 0.4) وكل نسبة ملء (0.4، 0.65، 0.95).</td>
+        <td>لا شيء.</td>
+      </tr>
+      <tr>
+        <td><b>T2.3</b> <q>رتّبوا الزوايا ترتيباً ثابتاً مهما دُوِّرت الورقة</q></td>
+        <td class="st"><span class="badge ok">✔</span></td>
+        <td><code>grid.py: order_corners() L90</code>، <code>align_corners() L426</code></td>
+        <td>ترتيب بزاوية كل نقطة حول المركز (مع عقارب الساعة)، والبداية من الأقرب لأعلى يسار الصورة. في T4 تُحفظ الزاوية الفيزيائية نفسها بالإزاحة الدورية <code>align_corners</code>، أما الاتجاه الحقيقي فيُحسم في T3.</td>
+        <td><code>test_order_corners_clockwise_any_rotation</code> (عدة زوايا) و<code>test_rotation_past_45_keeps_cells</code> ناجحان.</td>
+        <td>لا شيء.</td>
+      </tr>
+      <tr>
+        <td><b>T2.4</b> <q>حسّنوا مواضع الزوايا بدقة Sub-pixel</q></td>
+        <td class="st"><span class="badge ok">✔</span></td>
+        <td><code>grid.py: refine_corners_by_edges() L331</code></td>
+        <td>40 نقطة على كل ضلع. عند كل نقطة يُؤخذ مقطع شدة عمودي على الضلع، وتُحدَّد أشد قفزة من الأبيض إلى الأسود، وتُضبط بـ parabola. ثم <code>fitLine(DIST_HUBER)</code> لكل ضلع، والزاوية تقاطع خطين. <code>cornerSubPix</code> باقٍ للمقارنة فقط.</td>
+        <td><code>t2_summary.json</code>: خطأ الزاوية <span class="num">0.321 px</span> (max 0.621)، مقابل <span class="num">1.378</span> دون تحسين و<span class="num">2.212</span> مع <code>cornerSubPix</code>.</td>
+        <td>لا شيء.</td>
+      </tr>
+      <tr>
+        <td><b>T2.5</b> <q>getPerspectiveTransform وwarpPerspective، واحتفظوا بالـ Homography ومعكوسها</q></td>
+        <td class="st"><span class="badge ok">✔</span></td>
+        <td><code>grid.py: build_grid() L394</code>، <code>quad_to_rect_h() L128</code></td>
+        <td><code>H = getPerspectiveTransform(corners → cols·48 × rows·48)</code>، و<code>H_inv = np.linalg.inv(H)</code>، و<code>warpPerspective</code> للرمادي، ثم BG-norm+Otsu للثنائي. كلها في <code>GridResult</code>.</td>
+        <td><code>test_detect_synthetic</code> و<code>test_example_1_corners_on_frame</code> ناجحان.</td>
+        <td>لا شيء.</td>
+      </tr>
+      <tr>
+        <td><b>T2.6</b> <q>استنتجوا عدد الصفوف والأعمدة من الـ Projection Profile، ثم Warp بخلايا مربعة</q></td>
+        <td class="st"><span class="badge ok">✔</span></td>
+        <td><code>grid.py: comb_parts() L172</code>، <code>estimate_count() L205</code></td>
+        <td>درجة <q>المشط</q>: متوسط الحبر عند مراكز الخلايا N ناقص متوسطه عند الحدود. يُختار N بالتباين المطلق مقسوماً على المتوسط (لا بالنسبي) حتى لا يلتبس 8 بـ 16، مع عقوبة صغيرة على الهامش. الـ Warp النهائي بخلايا <span class="num">48×48</span>.</td>
+        <td><code>test_estimate_count_exact</code> و<code>…_with_margin</code> و<code>test_16_not_confused_with_8</code> ناجحة. <code>t2_summary.json</code>: <span class="num">size_accuracy = 1.0</span>. <code>test_example_grid_size</code> (مثالا المشروع 10×10 و12×12) ناجح.</td>
+        <td>لا شيء.</td>
+      </tr>
+      <tr>
+        <td><b>T2.7</b> <q>لكل خلية صفها وعمودها ومركزها في الصورة (Inverse) وجيرانها الثمانية</q></td>
+        <td class="st"><span class="badge ok">✔</span></td>
+        <td><code>grid.py: build_cells() L449</code>، <code>Cell L44</code></td>
+        <td>المراكز <code>((c+0.5)·cp, (r+0.5)·cp)</code> في الـ warp تُنقل إلى الـ Frame بـ <code>perspectiveTransform(H_inv)</code>. الجيران قاموس من 8 اتجاهات داخل الحدود.</td>
+        <td><code>test_cells_and_neighbours</code> ناجح. في وضع Debug: النقر على خلية في نافذة <q>Warped grid</q> يعرض جيرانها (<code>draw_warped_debug</code>).</td>
+        <td>لا شيء.</td>
+      </tr>
+      <tr>
+        <td><b>T2.8</b> <q>Rejection: أعيدوا «لا توجد شبكة» للـ Frames التي لا تحويها</q></td>
+        <td class="st"><span class="badge ok">✔</span></td>
+        <td><code>grid.py: detect() L287–313</code>، <code>_filled_fraction() L321</code></td>
+        <td>ثلاثة أسباب: لا رباعي، أو انتظام أقل من 0.45، أو أن أقل من 85% من الخلايا فيها حبر. تُعاد <code>GridResult(False, reason)</code>.</td>
+        <td><code>t2_negatives.csv</code>: <span class="num">0/30</span> إيجابيات كاذبة (صفحة نص، جدول فارغ، ورقة بيضاء). <code>test_rejection</code> و<code>test_no_grid_stays_search</code> ناجحان.</td>
+        <td>لم يُختبر على صفحات حقيقية.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h3>T2: النتائج المقاسة <span class="small">(المصدر: <code>results/t2_summary.json</code> و<code>t2_negatives.csv</code>)</span></h3>
+  <table>
+    <thead><tr><th style="width:52%">المقياس</th><th>النتيجة</th></tr></thead>
+    <tbody>
+      <tr><td>المشاهد: الأحجام 8–16 × 8 دورانات × 3 ميول × 3 مسافات</td><td class="num">360</td></tr>
+      <tr><td>كشف وحجم صحيح (الشبكة ظاهرة بالكامل)</td><td class="num">322/322 = 100 %</td></tr>
+      <tr><td>الشبكة خارج الصورة جزئياً: رُفضت</td><td class="num">84.2 % (38 scenes)</td></tr>
+      <tr><td>إيجابيات كاذبة (30 صورة سلبية)</td><td class="num">0 %</td></tr>
+      <tr><td>خطأ الزاوية: edge-line fit / بلا تحسين / cornerSubPix (mean px)</td><td class="num">0.321 / 1.378 / 2.212</td></tr>
+      <tr><td>زمن مرحلة الشبكة (median / max)</td><td class="num">18.9 ms / 25.6 ms</td></tr>
+    </tbody>
+  </table>
+  <div class="box small"><span class="flag">README≠results</span> حُدِّث في README: <q>Grid stage time</q> صار <span class="num">18.925 ms</span> (<code>t2_summary.json</code>)، وجملة <q>T1+T2 37 FPS</q> (بلا ملف) حُذفت. ملاحظة AI_LOG عن <code>cornerSubPix ≈4 px</code> باقية (الملف: متوسط 2.212 وأقصى 4.875 px).</div>
+</section>
+
+<!-- ============================================================ T3 -->
+<section>
+  <h2>5. T3: Letter Recognition and Word Search</h2>
+  <table class="req">
+    <colgroup><col class="c-req"><col class="c-st"><col class="c-where"><col class="c-how"><col class="c-ev"><col class="c-gap"></colgroup>
+    <thead><tr><th>المتطلب</th><th>الحالة</th><th>WHERE</th><th>HOW</th><th>EVIDENCE</th><th>GAP</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><b>T3.1</b> <q>Template Matching، وفصل الحرف بالـ Connected Components، وتوحيد حجمه وموضعه</q></td>
+        <td class="st"><span class="badge ok">✔</span></td>
+        <td><code>reader.py: extract_glyph() L32</code>، <code>normalize_glyph() L59</code>، <code>remove_border_lines() L101</code>، <code>LetterReader.score_masks() L188</code></td>
+        <td><code>connectedComponentsWithStats</code> في الخلية مع 12% سياق. يُبقى المكوّن الكبير القريب من المركز، ثم يُقص ويُوضع في <span class="num">28→32 px</span> مع حفظ النسبة. المطابقة NCC بضرب مصفوفات (zero-mean, unit-norm)، وهي مكافئة لـ <code>TM_CCOEFF_NORMED</code>، لكنها لا تستدعي <code>cv2.matchTemplate</code>.</td>
+        <td><code>test_extract_ignores_specks_and_neighbours</code> و<code>test_remove_border_lines</code> و<code>test_reader_reads_alphabet</code> ناجحة.</td>
+        <td>للمناقشة: شرح أن الضرب النقطي بعد z-norm هو NCC.</td>
+      </tr>
+      <tr>
+        <td><b>T3.2</b> <q>Templates للحروف A–Z بأربعة Fonts على الأقل</q></td>
+        <td class="st"><span class="badge ok">✔</span></td>
+        <td><code>tools/make_templates.py: TEMPLATE_FONTS L33</code>، <code>templates/templates.npz</code></td>
+        <td>تُرسم بـ Pillow من خطوط النظام، وتمرّ بنفس <code>extract_glyph</code> و<code>normalize_glyph</code>. البرنامج يرفض أقل من 4 خطوط.</td>
+        <td>فُحص <code>templates.npz</code> اليوم: <span class="num">208 = 26 × 8</span> قالباً من 8 خطوط Windows (Arial، Arial Bold، Arial Narrow Bold، Verdana Bold، Tahoma Bold، Consolas Bold، Courier New Bold، Times Bold).</td>
+        <td>لا شيء.</td>
+      </tr>
+      <tr>
+        <td><b>T3.3</b> <q>أعيدوا لكل خلية الحرف وConfidence Score وأفضل ثلاثة Candidates</q></td>
+        <td class="st"><span class="badge ok">✔</span></td>
+        <td><code>reader.py: Reading L126</code>، <code>to_readings() L221</code></td>
+        <td><code>Reading(letter, confidence, margin, top3)</code>. الخلية <q>غير مؤكدة</q> إذا كانت confidence &lt; 0.6 أو margin &lt; 0.05. الخلية الفارغة <code>?</code>.</td>
+        <td><code>test_reading_top3_and_empty</code> ناجح. <code>t3_summary.json → errors_analysed</code> يعرض top-3 لـ 15 خطأ.</td>
+        <td>لا شيء.</td>
+      </tr>
+      <tr>
+        <td><b>T3.4</b> <q>قيّموا الـ Reader بـ Confusion Matrix، وحلّلوا خمسة أخطاء على الأقل، وحدّدوا الأزواج الأكثر التباساً</q></td>
+        <td class="st"><span class="badge ok">✔</span></td>
+        <td><code>experiments/t3_reader_experiment.py</code></td>
+        <td>144 حالة: مثالا المشروع × 12 دوراناً × 5 ظروف، و24 ورقة بخطوط ليست في القوالب. المخرجات: Confusion Matrix (CSV/PNG)، ومونتاج للأخطاء مع top-3، وأكثر الأزواج التباساً.</td>
+        <td><code>t3_confusion.csv/.png</code> و<code>t3_errors.png</code> و<code>t3_summary.json</code> (أُعيد تشغيلها اليوم). أكثر الأزواج: <span class="en">E/S 67, F/P 42, B/E 33, G/O 29</span>. تحليل الأخطاء في README (§T3).</td>
+        <td>تحديث تحليل الأخطاء في README بأرقام اليوم (الأزواج تغيّرت، انظر أدناه).</td>
+      </tr>
+      <tr>
+        <td><b>T3.5</b> <q>جرّبوا Feature ثانية تفصل الأزواج المتشابهة، مثل Holes أو Aspect Ratio</q></td>
+        <td class="st"><span class="badge ok">✔</span></td>
+        <td><code>reader.py: count_holes() L74</code>، <code>aspect_ratio() L86</code>، <code>stems() L90</code>، <code>score_masks() L200–212</code></td>
+        <td>ثلاث عقوبات تُطرح من NCC: الثقوب (غير متماثلة: الثقب الناقص يكلّف 25% فقط)، ونسبة العرض للارتفاع، والجذوع اليسرى واليمنى. وزنها يتبع <code>edge_blur_ratio</code>: كامل عند 0.94 أو أقل، وصفر عند 1.02 أو أكثر.</td>
+        <td><code>t3_summary.json</code>: مع الـ features <span class="num">97.30 %</span> مقابل <span class="num">96.76 %</span> بدونها (real). K/X من <span class="num">81</span> إلى <span class="num">19</span>، وD/O من <span class="num">50</span> إلى <span class="num">18</span>. <code>test_count_holes</code> و<code>test_stems_separate_k_from_x</code> ناجحان.</td>
+        <td>لا شيء.</td>
+      </tr>
+      <tr>
+        <td><b>T3.6</b> <q>Orientation: جرّبوا الدورانات الأربعة، وحدّدوا الاتجاه بعدد الكلمات لا بالـ Confidence وحده</q></td>
+        <td class="st"><span class="badge ok">✔</span></td>
+        <td><code>solver.py: PuzzleSolver.solve_scores() L83–101</code>، <code>score_grid() L61</code></td>
+        <td>القراءة بالدورانات 0 و90 و180 و270 (<code>np.rot90</code> للقناع)، ثم <code>find_exact</code> لكل دوران. الاختيار بـ <code>max(n_found, mean_conf)</code>، فالـ Confidence يكسر التعادل فقط.</td>
+        <td><code>t3_summary.json</code>: <span class="num">orientation_ok = 1.0</span> في 120 حالة real و24 held-out. <code>test_solver_examples</code> ناجح.</td>
+        <td>لا شيء.</td>
+      </tr>
+      <tr>
+        <td><b>T3.7</b> <q>Search Engine: 8 اتجاهات، ولكل كلمة: موجودة أم لا، وخلية البداية، والاتجاه، والخلايا. الكلمة المتكررة والمتقاطعة والـ Palindrome</q></td>
+        <td class="st"><span class="badge ok">✔</span></td>
+        <td><code>search.py: _build_lines() L84</code>، <code>find_exact() L104</code>، <code>solve() L163</code></td>
+        <td>كل الخطوط الكاملة في 4 اتجاهات، وبحث نصّي عن الكلمة ومعكوسها. <code>Match(cells, direction)</code>، وتُعاد كل التكرارات. الـ Palindrome يُعرف بمجموعة الخلايا (<code>frozenset</code>) فيُسجَّل مرة واحدة.</td>
+        <td><code>test_eight_directions</code> و<code>test_repeated_word_and_cells</code> و<code>test_palindrome_reported_once</code> و<code>test_intersecting_words_share_cells</code> ناجحة.</td>
+        <td>لا شيء.</td>
+      </tr>
+      <tr>
+        <td><b>T3.8</b> <q>Tolerant Search: استبدال حرف أو حرفين من الخلايا الضعيفة، وعلّموها «وُجدت مع شك»، ولا تعلنوا كلمة غير موجودة</q></td>
+        <td class="st"><span class="badge ok">✔</span></td>
+        <td><code>search.py: find_tolerant() L122</code></td>
+        <td>يعمل فقط إذا فشل البحث الدقيق. يُقبل الاستبدال فقط في خلية غير مؤكدة، وحرف الكلمة ضمن top-3، والفارق ≤ 0.08، وبحد استبدال واحد لكل 4 حروف (2 على الأكثر). الحالة <code>"uncertain"</code> وتُرسم بخط متقطع.</td>
+        <td><code>t3_summary.json</code>: <span class="num">words_false = 0</span> في كل الحالات الـ 144 (ROBOT لم تُعلَن قط). <code>test_tolerant_*</code> (4 اختبارات) ناجحة.</td>
+        <td>لا شيء.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h3>T3: النتائج المقاسة <span class="small">(المصدر: <code>results/t3_summary.json</code> و<code>t3_cases.csv</code>، تشغيل اليوم)</span></h3>
+  <table>
+    <thead><tr><th>الظرف (24 صورة لكل ظرف)</th><th>دقة الحروف مع features</th><th>دقة الحروف قوالب فقط</th><th>كلمات صحيحة</th><th>كلمات كاذبة</th><th>uncertain</th></tr></thead>
+    <tbody>
+      <tr><td>clean</td><td class="num">100 %</td><td class="num">99.32 %</td><td class="num">192/192</td><td class="num">0</td><td class="num">0</td></tr>
+      <tr><td>Gaussian noise σ=12</td><td class="num">99.92 %</td><td class="num">98.76 %</td><td class="num">192/192</td><td class="num">0</td><td class="num">1</td></tr>
+      <tr><td>uneven light</td><td class="num">100 %</td><td class="num">99.09 %</td><td class="num">192/192</td><td class="num">0</td><td class="num">0</td></tr>
+      <tr><td>half resolution</td><td class="num">99.92 %</td><td class="num">99.92 %</td><td class="num">192/192</td><td class="num">0</td><td class="num">0</td></tr>
+      <tr><td>motion blur 7 px</td><td class="num">86.69 %</td><td class="num">86.69 %</td><td class="num">133/192</td><td class="num">0</td><td class="num">41</td></tr>
+      <tr><td>خطوط ليست في القوالب (6 خطوط × 4)</td><td class="num">99.19 %</td><td class="num">99.11 %</td><td class="num">192/192</td><td class="num">0</td><td class="num">9</td></tr>
+    </tbody>
+  </table>
+  <p class="small">الاتجاه صحيح في <span class="num">100 %</span> من الحالات. زمن الحل (قراءة × 4 دورانات + بحث): <span class="num">50.2 ms</span> وسيطاً (real). دقة الخطوط المحجوزة: Segoe UI 100%، Calibri 99.55%، Trebuchet 99.64%، Candara 98.89%، Bahnschrift 99.26%، Hershey 97.78%.</p>
+  <div class="box small"><span class="flag">README≠results</span> حُدِّث في README: جدول T3 والأزواج الأكثر خلطاً والزمن صارت من <code>t3_summary.json</code> و<code>t3_cases.csv</code> (تشغيل اليوم بقوالب Windows). أرقام الـ Confidence عند 180° (0.73–0.77) بقيت مع ملاحظة أنها من تشغيل سابق بلا ملف.</div>
+</section>
+
+<!-- ============================================================ T4 -->
+<section class="pb">
+  <h2>6. T4: Tracking and Robustness</h2>
+  <table class="req">
+    <colgroup><col class="c-req"><col class="c-st"><col class="c-where"><col class="c-how"><col class="c-ev"><col class="c-gap"></colgroup>
+    <thead><tr><th>المتطلب</th><th>الحالة</th><th>WHERE</th><th>HOW</th><th>EVIDENCE</th><th>GAP</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><b>T4.1</b> <q>State Machine بخمس حالات صريحة، والحالة الحالية معروضة على الشاشة</q></td>
+        <td class="st"><span class="badge ok">✔</span></td>
+        <td><code>tracker.py: State L59</code>، <code>PaperTracker.update() L402</code>، <code>hud.py: _draw_pipeline() L271</code></td>
+        <td>Enum بالحالات SEARCH وLOCK وREAD وTRACK وLOST، ولكل حالة فرع في <code>update()</code>. كل انتقال يُسجَّل حدثاً بسببه. الـ HUD يرسم الحالات الخمس ويملأ الحالية بلونها.</td>
+        <td><code>perf_20261215_160944.json → state_changes</code>: <span class="en">SEARCH→LOCK (0.094 s) → READ (0.266 s) → TRACK (0.666 s)</span>. <code>test_states_static_paper</code> ناجح.</td>
+        <td>لا شيء.</td>
+      </tr>
+      <tr>
+        <td><b>T4.2</b> <q>تتبّع الـ Pose بـ Lucas-Kanade + findHomography/RANSAC، والكشف الكامل في 20% أو أقل من الـ Frames في مشهد ثابت، وإعادته عند نقص النقاط أو ارتفاع الـ Reprojection Error</q></td>
+        <td class="st"><span class="badge ok">✔</span></td>
+        <td><code>tracker.py: _init_points() L193</code>، <code>_track() L214</code>، <code>update() L408–424</code> و <code>L514–529</code></td>
+        <td>حتى 250 نقطة من <code>goodFeaturesToTrack</code> داخل الشبكة، ثم <code>calcOpticalFlowPyrLK</code> ذهاباً وإياباً (1 px)، ثم <code>findHomography(RANSAC, 3 px)</code>، ثم <q>snap</q> للزوايا على حافة الإطار. يُعاد الكشف إذا قلّت الـ inliers عن 20، أو زاد الخطأ الوسيط عن 2 px، وكل 30 Frame عند الثبات.</td>
+        <td>فيديو هاتف حقيقي (<code>perf_…160944.json</code>): <span class="num">full_detection_frac = 0.0249</span> (5/201). <code>t4_summary.json</code>: مشهد ثابت 300 Frame: <span class="num">3.7 %</span> كشف كامل، وخطأ الزاوية <span class="num">0.241 px</span>. أثناء الحركة: <span class="num">1.9 %</span> و<span class="num">0.328 px</span>.</td>
+        <td>تأكيد النسبة على الكاميرا الحية.</td>
+      </tr>
+      <tr>
+        <td><b>T4.3</b> <q>لا تقرؤوا من Frame فيه Motion Blur ولا قبل أن تثبت الورقة</q></td>
+        <td class="st"><span class="badge ok">✔</span></td>
+        <td><code>tracker.py: _is_still() L559</code>، <code>update()</code> READ L463–486، <code>_soft_camera() L571</code></td>
+        <td>الثبات: وسيط سرعة الزوايا في آخر 3 Frames ≤ max(2 px, 0.1 خلية)، ولا قفزة فوق ضعف ذلك. الحدة: <code>edge_blur_ratio ≤ 1.0</code> (ويرتفع حتى 1.10 لكاميرا ناعمة، B3).</td>
+        <td><code>test_blurred_frames_are_not_read</code> و<code>test_soft_camera_*</code> (3) و<code>test_hand_tremor_is_read</code> ناجحة. <code>t4_summary.json → fast_blur</code>: <span class="num">0</span> أصوات من <span class="num">75</span> Frame ضبابية.</td>
+        <td>لا شيء.</td>
+      </tr>
+      <tr>
+        <td><b>T4.4</b> <q>حدّدوا حرف كل خلية بالـ Voting عبر عدة Frames، ولا تعيدوا البحث إلا إذا تغيّرت مصفوفة الحروف</q></td>
+        <td class="st"><span class="badge ok">✔</span></td>
+        <td><code>tracker.py: _vote() L278</code>، <code>_mean_scores() L299</code>، <code>_solve_votes() L309</code></td>
+        <td>تُجمع درجات الحروف الـ 26 لكل خلية ولكل دوران عبر 5 Frames (READ)، ثم صوت كل 20 Frame في TRACK، والخلايا المغطاة لا تصوّت. <code>_solve_votes</code> تخرج دون بحث إذا لم تتغيّر الحروف.</td>
+        <td><code>perf_…160944.json</code>: <span class="num">votes = 9</span>، و<span class="num">searches = 1</span>، و<span class="num">overlay_rebuilds = 1</span> في 201 Frame.</td>
+        <td>لا شيء.</td>
+      </tr>
+      <tr>
+        <td><b>T4.5</b> <q>اكشفوا استبدال الورقة بأخرى</q></td>
+        <td class="st"><span class="badge part">⚠</span></td>
+        <td><code>tracker.py: _disagreement() L326</code>، <code>_paper_replaced() L618</code>، <code>_check_same_paper() L649</code></td>
+        <td>في التصويت الدوري: إذا اختلفت أكثر من 50% من الخلايا الواثقة الظاهرة، يُعاد الكشف (T2) وتُعتمد الأبعاد الجديدة، ثم READ. وبعد LOST تُقارن الورقة بالأصوات القديمة.</td>
+        <td><code>test_paper_replaced_other_size</code> ناجح. <b><code>test_paper_replaced</code> يفشل</b>: <span class="num">0.9722 &lt; 0.98</span>. <b>السبب (فُحص):</b> 4 خلايا من 144 في الورقة الجديدة (Hershey)، كلها بـ 6 أصوات من 6 وblur ≈ 0.60: ثلاث <code>R→P</code> (top-3: <code>P 0.782 / R 0.764</code>، <code>P 0.756 / R 0.751</code>، <code>P 0.776 / R 0.762</code>) وواحدة <code>Q→O</code> (<code>O 0.861 / Q 0.803</code>). الاكتشاف نفسه يعمل (<q>paper replaced (93% differ)</q> عند Frame 48). بقوالب Linux (<code>templates_linux.npz</code>) الدقة <span class="num">0.9931</span> والاختبار ينجح.</td>
+        <td>الحد 0.98 غير قابل للوصول بقوالب Windows الحالية دون تغيير في القارئ أو القوالب (قرار تصميم، ينتظر موافقتك). العتبة لم تُخفَّض.</td>
+      </tr>
+      <tr>
+        <td><b>T4.6</b> <q>يعمل عند الدوران والإمالة والتقريب والإبعاد؛ قيسوا أصغر حجم خلية وأكبر زاوية إمالة</q></td>
+        <td class="st"><span class="badge ok">✔</span></td>
+        <td><code>experiments/t4_tracking_experiment.py: sweep_cell_size()</code>، <code>sweep_tilt()</code></td>
+        <td>صورة واحدة (T2+T3)، تُصغَّر الورقة تدريجياً، وتُمال حول المحورين x وy، وتُسجَّل الحدود التي تبقى عندها كل الكلمات صحيحة.</td>
+        <td><code>t4_summary.json</code>: أصغر خلية مع كل الكلمات <span class="num">25.6 px</span> (example_1) و<span class="num">18.6 px</span> (مولَّدة). أكبر إمالة <span class="num">60°/60°</span> و<span class="num">65°/60°</span> (x/y). دوران 180° مع إمالة: الحروف صحيحة 100 %.</td>
+        <td>مصطنع فقط. <span class="flag">README≠results</span> حُدِّث README إلى الأرقام المقاسة.</td>
+      </tr>
+      <tr>
+        <td><b>T4.7</b> <q>حين تغطي يد حتى نحو 25% من الخلايا يواصل الـ Tracking، ويتحمّل الإضاءة غير المتجانسة والظل (BG-norm أو CLAHE أو Adaptive)</q></td>
+        <td class="st"><span class="badge ok">✔</span></td>
+        <td><code>tracker.py: _occlusion() L391</code>، <code>_occlusion_pixels() L351</code>، <code>_track()</code> (RANSAC)، <code>preprocess.py: normalize_background() L88</code></td>
+        <td>RANSAC يُسقط النقاط على اليد. NCC لكل خلية (16×16) مع شكلها المرجعي بعد READ: أقل من 0.5 يعني خلية مغطاة لا تصوّت. NCC لا يتأثر بالإضاءة. BG-norm+Otsu في الكشف والقراءة.</td>
+        <td><code>test_hand_does_not_break_tracking</code> ناجح. <code>t4_summary.json</code>: يد حتى <span class="num">33 %</span>: TRACK في كل Frame، والخطأ <span class="num">0.314 px</span>. حتى <span class="num">61 %</span>: لا فقدان. الإضاءة: <span class="num">0.242 px</span>، والحروف 100 %.</td>
+        <td>مصطنع فقط. تجربة بيد حقيقية مطلوبة في الفيديو.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h3>T4: النتائج المقاسة</h3>
+  
+  <p class="small">المصدر: <code>results/t4_summary.json</code> (أُعيد تشغيله في هذا الفرع، فيديوهات مصطنعة 1280×720 مع حقيقة أرضية). الورقة المولَّدة مرسومة بـ <code>segoeuib</code> (بدل Inter Bold)، كما في <code>generated_sheet_font</code>.</p>
+  <table>
+    <thead><tr><th style="width:24%">السيناريو</th><th>Frames</th><th>كشف كامل</th><th>خطأ الزاوية mean / p95 (px)</th><th>letters_ok</th><th style="width:30%">ملاحظات</th></tr></thead>
+    <tbody>
+      <tr><td>static (ورقة ثابتة)</td><td class="num">300</td><td class="num">3.7 %</td><td class="num">0.241 / 0.269</td><td class="num">100 %</td><td>الحد المطلوب ≤ 20 %</td></tr>
+      <tr><td>motion (دوران 180° + حركة + إمالة)</td><td class="num">320</td><td class="num">1.9 %</td><td class="num">0.328 / 0.530</td><td class="num">100 %</td><td>لم يُفقد قط (TRACK في 312 Frame)</td></tr>
+      <tr><td>occlusion (يد حتى 33 % من الخلايا)</td><td class="num">260</td><td class="num">3.8 %</td><td class="num">0.308 / 0.369</td><td class="num">100 %</td><td>0 Frames خارج TRACK مع اليد. الخلايا المغطاة: precision <span class="num">0.999</span>، recall <span class="num">0.885</span></td></tr>
+      <tr><td>occlusion أثقل (56 % / 61 %)</td><td>–</td><td>–</td><td class="num">0.317 / 0.325 (mean)</td><td>–</td><td>0 Frames خارج TRACK في الحالتين</td></tr>
+      <tr><td>lighting (ظل متحرك + سطوع حتى 55 %)</td><td class="num">240</td><td class="num">3.7 %</td><td class="num">0.242 / 0.275</td><td class="num">100 %</td><td>–</td></tr>
+      <tr><td>fast_blur (اهتزاز سريع + blur)</td><td class="num">240</td><td class="num">4.6 %</td><td class="num">3.354 / 10.486</td><td class="num">0 % (98 % حروف)</td><td><span class="num">0</span> أصوات من 75 Frame ضبابية. كل Frame فيه خطآن <code>D→O</code> (<code>O 0.881 / D 0.875</code>)، فالمطابقة الكاملة 0 %. LOST عند Frame 60، وعاد عند 143، و<q>pose corrected 11.6 px</q> عند 152</td></tr>
+      <tr><td>replace (ورقة أخرى عند Frame 120)</td><td class="num">260</td><td class="num">4.2 %</td><td class="num">0.313 / 0.388</td><td class="num">96.8 %</td><td>اكتُشف عند 128 (90 % differ)، والحروف الجديدة صحيحة بعد 13 Frame وفي النهاية</td></tr>
+      <tr><td>lost (تخرج الورقة وتعود)</td><td class="num">260</td><td class="num">38.8 %</td><td>–</td><td class="num">100 %</td><td>LOST عند 87، ثم SEARCH عند 116، ثم TRACK عند 202</td></tr>
+      <tr><td>زمن الـ tracker وحده</td><td colspan="5"><span class="num">8.4–12.0 ms</span> وسيطاً لكل Frame (<span class="num">83.2–119.7 fps</span>)</td></tr>
+    </tbody>
+  </table>
+  <table>
+    <thead><tr><th style="width:40%">الحدود (صورة واحدة، T2+T3)</th><th>example_1 (10×10)</th><th>generated 12×12 (Segoe UI Bold)</th></tr></thead>
+    <tbody>
+      <tr><td>أصغر خلية مع كل الكلمات صحيحة</td><td class="num">25.6 px</td><td class="num">18.6 px</td></tr>
+      <tr><td>أصغر خلية مع ≥ 99 % حروف</td><td class="num">29.9 px</td><td class="num">23.2 px</td></tr>
+      <tr><td>أكبر إمالة مع كل الكلمات (حول x / y)</td><td class="num">60° / 60°</td><td class="num">65° / 60°</td></tr>
+      <tr><td>الانهيار (دقة الحروف)</td><td class="num">10.7 px → 0.78، 8.5 px → 0</td><td class="num">11.6 px → 0.79، 7.0 px → 0</td></tr>
+    </tbody>
+  </table>
+  <div class="box warn small"><b>fast_blur: لماذا <span class="num">letters_ok_frac = 0.0</span>؟</b> المقياس صارم (الشبكة كلها مطابقة). دقة الحروف الفعلية <span class="num">98 %</span> في كل Frame من أول قراءة (Frame 8) إلى النهاية: خليتان <code>D</code> تُقرآن <code>O</code> بفارق <span class="num">0.004–0.006</span>، بـ 5 أصوات من 5 قبل الاهتزاز، ولم يصوّت أي Frame ضبابي. بقوالب Linux الدقة <span class="num">100 %</span>. إذن الاهتزاز لا يسبب الخطأ؛ السبب القوالب، كما في T4.5. <span class="flag">README≠results</span> حُدِّث README (<q>letters right</q> صارت 98 % مع السبب، والحدود 25.6/18.6 px و65°/60°).</div>
+
+</section>
+
+<!-- ============================================================ T5 -->
+<section>
+  <h2>7. T5: AR Projection and Final Integration</h2>
+  <table class="req">
+    <colgroup><col class="c-req"><col class="c-st"><col class="c-where"><col class="c-how"><col class="c-ev"><col class="c-gap"></colgroup>
+    <thead><tr><th>المتطلب</th><th>الحالة</th><th>WHERE</th><th>HOW</th><th>EVIDENCE</th><th>GAP</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><b>T5.1</b> <q>Canvas بحجم الشبكة بعد الـ Warp، فيه لكل كلمة خط سميك نصف شفاف بلون مختلف، يمرّ بمراكز الخلايا من أول حرف لآخره بنهايتين مستديرتين، ولا يُعاد رسمه إلا إذا تغيّرت النتائج</q></td>
+        <td class="st"><span class="badge ok">✔</span></td>
+        <td><code>ar.py: build_overlay() L98</code>، <code>_round_line() L87</code>، <code>ARRenderer.render() L266</code></td>
+        <td>Canvas بحجم <code>cols·40 × rows·40</code>، والخط بسماكة 0.62 خلية وα = 0.5، وبلون من <code>PALETTE</code> لكل كلمة. النهايتان دائرتان، والكلمة uncertain متقطعة. يُعاد البناء فقط إذا تغيّر <code>_result_key</code> (الحجم والحالات والخلايا).</td>
+        <td><code>test_overlay_line_on_cell_centres_only_found_words</code> و<code>test_uncertain_word_is_dashed</code> و<code>test_renderer_rebuilds_only_on_change_and_app_runs</code> ناجحة. <code>perf_…160944.json</code>: <span class="num">overlay_rebuilds = 1</span>.</td>
+        <td>لا شيء.</td>
+      </tr>
+      <tr>
+        <td><b>T5.2</b> <q>انقلوا الـ Overlay إلى الـ Frame بالـ Inverse Homography فتبقى الخطوط مطابقة للحروف في أي اتجاه وإمالة</q></td>
+        <td class="st"><span class="badge ok">✔</span></td>
+        <td><code>ar.py: project_overlay() L150</code></td>
+        <td><code>getPerspectiveTransform(canvas corners → grid corners)</code>، وهو الـ Inverse Homography على مقياس الـ canvas. يُفرَد فقط الـ bounding box للشبكة، ثم المزج <code>frame·(1−α) + colour·α</code>.</td>
+        <td><code>test_project_overlay_identity_and_blend</code> و<code>test_renderer_draws_on_paper</code> ناجحان. <code>t5_summary.json</code>: خطأ الزوايا المرسومة <span class="num">0.236</span> px (ثابتة) و<span class="num">0.376</span> px (دوران 180° + إمالة ±25°، p95 0.499)، وعند مراكز الخلايا <span class="num">0.325</span> px.</td>
+        <td>مصطنع فقط؛ التحقق البصري في فيديو العرض.</td>
+      </tr>
+      <tr>
+        <td><b>T5.3</b> <q>خيار --mirror لكاميرات الويب التي تعكس الصورة</q></td>
+        <td class="st"><span class="badge ok">✔</span></td>
+        <td><code>__main__.py L26</code>، <code>app.py: run() L210</code> و <code>L339</code></td>
+        <td>يُقلب الـ Frame أفقياً (<code>cv2.flip(…, 1)</code>) <b>قبل</b> المعالجة، لأن الحروف المعكوسة لا تُقرأ. المفتاح <code>m</code> يبدّل الوضع. <b>إصلاح:</b> <code>solver.py: solve_scores()</code> لا يشغّل البحث المتسامح إذا لم تُوجد أي كلمة بالضبط في أي دوران (كان يبني EDGE <q>uncertain</q> على صورة معكوسة).</td>
+        <td><code>test_mirror_option_reads_a_mirrored_camera_image</code> (example_2 مقلوبة + <code>--mirror</code>: TRACK و8/9، ROBOT not_found) و<code>test_mirrored_image_without_mirror_reports_no_word</code> (0 كلمات) ناجحان، عبر <code>run()</code> نفسه.</td>
+        <td>تجربة <code>m</code> على كاميرا حقيقية تعكس الصورة.</td>
+      </tr>
+      <tr>
+        <td><b>T5.4</b> <q>كل شيء يُرسم على فيديو الكاميرا نفسه لا في نافذة منفصلة</q></td>
+        <td class="st"><span class="badge ok">✔</span></td>
+        <td><code>ar.py: ARRenderer.render()</code>، <code>app.py: run() L235</code> و <code>L287</code></td>
+        <td>الخطوط والـ HUD تُرسم على نسخة من الـ Frame تُعرض في النافذة الرئيسية. نافذتا <q>Warped grid</q> و<q>Letters read</q> تظهران في وضع Debug فقط.</td>
+        <td><code>test_renderer_draws_on_paper</code> ناجح. الإطار 200 من <code>demo_test.mp4</code> يُظهر الـ HUD على الفيديو نفسه.</td>
+        <td>لا شيء.</td>
+      </tr>
+      <tr>
+        <td><b>T5.5</b> <q>Smoothing على الـ Pose عبر الزمن لإزالة الاهتزاز</q></td>
+        <td class="st"><span class="badge ok">✔</span></td>
+        <td><code>ar.py: OneEuroFilter L53</code>، <code>ARRenderer.smooth() L257</code></td>
+        <td>One-Euro على الزوايا الأربع (<span class="en">min_cutoff = 0.3 Hz, β = 1.0</span>)، ويُعاد تصفيره عند قفزة تزيد عن نصف خلية. يُعطَّل بـ <code>--no-smooth</code>.</td>
+        <td>اختبارا One-Euro ناجحان. <code>t5_summary.json</code>: الاهتزاز على ورقة ثابتة <span class="num">0.0723</span> → <span class="num">0.0096</span> px/frame، والخطأ لا يزيد (0.241 → 0.236 px).</td>
+        <td>مقارنة الـ 16 إعداداً وتأخّر <span class="num">2.4 px</span> عند β = 0.03 من تشغيل سابق، ليست في <code>t5_summary.json</code>.</td>
+      </tr>
+      <tr>
+        <td><b>T5.6</b> <q>Status Bar على الـ Frame: الكلمات الموجودة بألوان خطوطها، وغير الموجودة بلون مختلف، والـ State والـ FPS</q></td>
+        <td class="st"><span class="badge ok">✔</span></td>
+        <td><code>hud.py: HUD._draw_words() L422</code>، <code>_draw_pipeline() L271</code></td>
+        <td>شريط سفلي: مربع وخط تحت الكلمة بلون خطها (found)، أو <code>?</code> برتقالي (uncertain)، أو ✖ أحمر مع شطب ولون رمادي (not found). الشريط العلوي فيه الحالة والـ FPS (أخضر إذا ≥ 15).</td>
+        <td>الإطار 200 من <code>demo_test.mp4</code> يُظهر الحالة و<span class="num">27.7 FPS</span> وقائمة الكلمات. <code>tests/test_hud.py</code>: <span class="num">22</span> اختباراً ناجحاً (كل الأوضاع والأحجام، بلا شبكة، بلا كلمات، found/uncertain/not found، قائمة طويلة، الأحداث).</td>
+        <td>لا شيء. <code>ar.py: draw_status_bar()</code> مستعملة في <code>ARRenderer.render(status_bar=True)</code> (صور وسرعة t5)، والتطبيق يستعمل الـ HUD؛ موثّق في الـ docstring.</td>
+      </tr>
+      <tr>
+        <td><b>T5.7</b> <q>لا ترسموا الخط فوق الخلايا التي تغطيها اليد، وقيسوا دقة الـ Projection بالـ Reprojection Error عند زوايا الشبكة</q></td>
+        <td class="st"><span class="badge ok">✔</span></td>
+        <td><code>ar.py: occlusion_alpha() L132</code>، <code>reprojection_error() L170</code>، <code>tracker.py: _occlusion_pixels() L351</code></td>
+        <td>α = 0 فوق اليد. القناع يبدأ من الخلايا المغطاة (NCC) ثم يُدقَّق بالبكسل (الفرق عن المرجع، مع كسب الإضاءة من الخلايا الظاهرة المجاورة) وحافة ناعمة.</td>
+        <td><code>test_occlusion_alpha</code> ناجح. <code>t5_summary.json</code>: الخط فوق اليد <span class="num">100.0 %</span> دون قناع، و<span class="num">13.19 %</span> بقناع الخلايا، و<span class="num">1.96 %</span> بقناع البكسل (والخط الظاهر المحذوف خطأً 4.34 %). Reprojection error عند الزوايا: انظر T5.2.</td>
+        <td>مصطنع فقط؛ يد حقيقية في فيديو العرض.</td>
+      </tr>
+      <tr>
+        <td><b>T5.8</b> <q>تطبيق واحد بأمر واحد <code>python -m ar_wordsearch --source 0 --words words.txt</code> مع Debug Mode ومفتاح Reset</q></td>
+        <td class="st"><span class="badge ok">✔</span></td>
+        <td><code>__main__.py: main() L41</code>، <code>app.py: run() L329</code> (<code>d</code>) و <code>L346</code> (<code>x</code>)</td>
+        <td>الأمر نفسه يعمل، و<code>words.txt</code> موجود في الجذر. <code>d</code> يفتح لوحة الأزمنة والنقاط والشبكة والنوافذ الإضافية، و<code>x</code> يعيد كل شيء إلى SEARCH، و<code>r</code> يقرأ من جديد.</td>
+        <td><code>perf_…160944.json</code> (تشغيل التطبيق نفسه على فيديو). <b>اليوم:</b> الأمر نفسه على فيديو 1280×720: TRACK بعد <span class="num">0.414 s</span>، و8/9 كلمات (<code>perf_20261215_163711.json</code>).</td>
+        <td>لا شيء.</td>
+      </tr>
+    </tbody>
+  </table>
+  <h3>T5: النتائج المقاسة</h3>
+  <table>
+    <thead><tr><th style="width:44%">المقياس</th><th>القيمة</th><th>المصدر</th></tr></thead>
+    <tbody>
+      <tr><td>فيديو هاتف حقيقي (201 Frame): من إيجاد الشبكة إلى TRACK</td><td class="num">0.572 s</td><td><code>perf_20261215_160944.json</code></td></tr>
+      <tr><td>الكلمات المرسومة في الفيديو نفسه</td><td class="num">8/9 (ROBOT not_found)</td><td><code>perf_20261215_160944.json</code></td></tr>
+      <tr><td>FPS وسيط مع العرض، 720×1280 portrait</td><td class="num">29.41</td><td><code>perf_20261215_160944.json</code></td></tr>
+      <tr><td>FPS وسيط دون عرض، 1280×720 (اليوم)</td><td class="num">39.52 (p10 35.78)</td><td><code>perf_20261215_163711.json</code></td></tr><tr><td>الكشف الكامل / الأصوات / عمليات البحث (اليوم)</td><td class="num">2.49 % / 9 / 1</td><td><code>perf_20261215_163711.json</code></td></tr>
+      <tr><td>Reprojection error عند الزوايا: ثابتة / متحركة (mean)</td><td class="num">0.236 / 0.376 px</td><td><code>t5_summary.json</code></td></tr>
+      <tr><td>Jitter على ورقة ثابتة: raw → smoothed</td><td class="num">0.0723 → 0.0096 px/frame</td><td><code>t5_summary.json</code></td></tr>
+      <tr><td>الخط فوق اليد: none / cells / pixels</td><td class="num">100.0 / 13.19 / 1.96 %</td><td><code>t5_summary.json</code></td></tr>
+      <tr><td>سرعة T1–T5 لكل Frame (1280×720)</td><td class="num">15.71 ms (63.7 fps)، p95 22.45 ms</td><td><code>t5_summary.json</code></td></tr>
+    </tbody>
+  </table>
+
+  <h3 class="cont">المهام الاختيارية <span class="small">(لا تدخل في العدّ)</span></h3>
+  <table>
+    <thead><tr><th style="width:30%">المهمة</th><th style="width:9%">الحالة</th><th>ملاحظة</th></tr></thead>
+    <tbody>
+      <tr><td><b>T6</b> Core Vision Algorithms from Scratch (DLT+RANSAC، Bilinear warp، NCC، Morphology/CCL)</td><td class="st"><span class="badge miss">✖</span></td><td>غير منفذة. ملاحظة: NCC مكتوبة بـ NumPy أصلاً في <code>reader.py: _znorm() L117</code>، فقد تكون نقطة بداية سهلة لو أُريد التعويض.</td></tr>
+      <tr><td><b>B1</b> Arabic Letters Support</td><td class="st"><span class="badge miss">✖</span></td><td>غير منفذة (القوالب A–Z فقط، و<code>load_words</code> يبقي A–Z فقط).</td></tr>
+      <tr><td><b>B2</b> Free-Path Words (Wasla)</td><td class="st"><span class="badge miss">✖</span></td><td>غير منفذة (البحث على خطوط مستقيمة فقط).</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============================================================ DESIGN DECISIONS -->
+<section class="pb">
+  <h2>8. قرارات تصميم مأخوذة من التجارب</h2>
+  <h3>1) ملاءمة خطوط الحواف بدل <code>cornerSubPix</code></h3>
+  <p>إطار الشبكة خط رفيع، فنافذة <code>cornerSubPix</code> ترى حافتيه معاً فتنجرف الزاوية إلى منتصف الخط. الحل في <code>grid.py: refine_corners_by_edges()</code>: 40 نقطة حافة لكل ضلع، ثم <code>fitLine</code> بـ Huber، والزاوية تقاطع خطين. <b>الأرقام</b> (<code>t2_summary.json</code>): متوسط الخطأ <span class="num">0.321 px</span> مقابل <span class="num">1.378 px</span> دون تحسين و<span class="num">2.212 px</span> مع <code>cornerSubPix</code> (أقصى <span class="num">4.875 px</span>). الطريقة نفسها تُستعمل في T4 لـ <q>snap</q> الزوايا المتتبَّعة كل Frame.</p>
+  <h3>2) عدد الخلايا بالتباين المطلق</h3>
+  <p>درجة المشط النسبية قد تقترب من 1 لكل من N=8 وN=16 على شبكة 16×16، فالاختيار في <code>estimate_count()</code> بالتباين المطلق <code>(centres − borders)/mean</code>، مع عقوبة صغيرة على الهامش (<code>1 − 0.1·pad</code>). كان الهامش الكاذب يزيح كل الخلايا نحو 10 px على <code>example_1.png</code> (من AI_LOG). <b>الدليل:</b> <code>test_16_not_confused_with_8</code> ناجح، و<span class="num">size_accuracy = 1.0</span> لكل الأحجام.</p>
+  <h3>3) عقوبة الثقوب غير المتماثلة، ووزن الـ features حسب الضبابية</h3>
+  <p>الضبابية تملأ الثقب ولا تصنع ثقباً، فالثقب الزائد يكلّف <span class="num">0.12</span> والناقص <span class="num">25 %</span> من ذلك فقط (<code>ReaderConfig L138</code>). وعلى الصور الضبابية لا تُقاس الثقوب ولا الجذوع، فيُضرب وزن الـ features بعامل يهبط خطياً من 1 عند <span class="num">edge_blur 0.94</span> إلى 0 عند <span class="num">1.02</span>. <b>الأرقام</b> (<code>t3_summary.json</code>، تشغيل اليوم): الدقة <span class="num">97.30 %</span> مع الـ features مقابل <span class="num">96.76 %</span> بدونها. K/X من <span class="num">81</span> إلى <span class="num">19</span>، وD/O من <span class="num">50</span> إلى <span class="num">18</span>. الحالات <q>uncertain</q> من <span class="num">68</span> إلى <span class="num">51</span> (real + held-out). تحت motion blur الدقة واحدة في الحالتين (<span class="num">86.69 %</span>)، أي أن الـ features مُطفأة هناك كما صُمّم.</p>
+  <h3>4) الاتجاه بعدد الكلمات</h3>
+  <p>الحروف N وS وZ وH وO وX تبدو متشابهة بعد دوران 180°، فالـ Confidence عند الدوران الخاطئ يبقى مرتفعاً (README: 0.73–0.77 مقابل 0.91–0.95، دون ملف نتائج). لذلك تختار <code>solve_scores()</code> الدوران الذي يجد أكثر الكلمات، والـ Confidence يكسر التعادل فقط. <b>الدليل:</b> <span class="num">orientation_ok = 1.0</span> في 144 حالة (<code>t3_summary.json</code>).</p>
+  <h3>5) حارس الـ aliasing عند الحركة السريعة</h3>
+  <p>الحروف نمط متكرر، فالـ Optical Flow قد ينزلق خلية كاملة ويبدو متّسقاً (README: ورقة تتحرك <span class="num">44 px/frame</span> وخلية <span class="num">≈ 34 px</span>، فرأى الـ flow <span class="num">10 px</span> فقط). ثلاثة حراس في <code>tracker.py</code>: كشف كامل يؤكد الـ Pose قبل READ (<code>_verify_lock()</code>، بسماح <span class="num">0.2</span> خلية)، وكشف فور توقف حركة أسرع من <span class="num">0.25</span> خلية لكل Frame (<code>fast_cells</code>)، والتخلي عن READ إذا تجاوزت الضبابية <span class="num">1.5</span> في 3 Frames (<code>bad_warp_blur</code>). <b>الأرقام:</b> README فقط <span class="flag">لا يوجد ملف</span>. في تشغيل T4 اليوم (fast_blur) صُحّح الـ Pose مرة بعد انزلاق <span class="num">11.6 px</span> (<q>pose corrected, flow had slipped</q>، <code>t4_summary.json</code>).</p>
+  <h3>6) معاملات One-Euro</h3>
+  <p><code>min_cutoff = 0.3 Hz</code> و<code>β = 1.0</code> (<code>ar.py L234</code>). بحسب README وتعليق الكود، الإعداد الأول <span class="en">β = 0.03</span> جعل الخطوط تتأخر <span class="num">2.4 px</span> خلف الورقة المتحركة، والإعداد المختار من بين 16 إعداداً خفّض الاهتزاز من <span class="num">0.075</span> إلى <span class="num">0.010 px/frame</span>. على هذا الجهاز (<code>t5_summary.json</code>): <span class="num">0.0723</span> → <span class="num">0.0096</span> px/frame. أما المقارنة بين الـ 16 إعداداً و2.4 px فليست في ملف.</p>
+  <h3>7) BG-normalization + Otsu، وBilateral</h3>
+  <p>تحت تدرّج قوي مع ظل: Otsu <span class="num">0.236</span>، وAdaptive <span class="num">0.927</span>، وBG-norm+Otsu <span class="num">0.994</span> (ink-F1)، وCLAHE لم يساعد (<span class="num">0.266</span>). فاعتُمد BG-norm+Otsu رغم كلفته (<span class="num">3.018 ms</span> على 640×360). وBilateral d=5 أفضل من Gaussian وMedian للضجيج الغاوسي (<span class="num">0.938</span> مقابل <span class="num">0.789 / 0.889</span> عند σ=15)، وكلفته <span class="num">0.492 ms</span> على 1280×720 (<code>t1_summary.json</code>).</p>
+  <h3>8) <q>الثبات</q> نسبةً لحجم الخلية (B5)، وحد الكاميرا الناعمة (B3)</h3>
+  <p>عتبة الثبات الثابتة (2 px) لم تسمح لورقة في اليد (رجفة <span class="num">≈ 3 px/frame</span> عند خلية 40 px) بمغادرة LOCK، فصارت <code>max(2 px, 0.1 cell)</code> على وسيط 3 Frames. والـ Frames الثابتة ذات الضبابية بين 1.0 و1.5 لم تكن تُقرأ ولا تُرفض فبقي READ عالقاً، فصار الحد بعد 10 Frames ثابتة <code>1.03 × أحدّ Frame</code> بسقف <span class="num">1.10</span> (القراءة تنهار فوق <span class="num">≈ 1.15</span>، و12 px blur ≥ <span class="num">1.34</span>، من رسالة الـ commit). <b>الدليل:</b> <code>test_hand_tremor_is_read</code> و3 اختبارات <code>test_soft_camera_*</code> ناجحة.</p>
+</section>
+
+<!-- ============================================================ FIX HISTORY -->
+<section>
+  <h2>9. سجل الإصلاحات <span class="en">(git log)</span></h2>
+  <table>
+    <thead><tr><th style="width:12%">Commit</th><th style="width:11%">التاريخ</th><th style="width:6%">Bug</th><th style="width:38%">ماذا تغيّر</th><th>التحقق</th></tr></thead>
+    <tbody>
+      <tr><td><code>c03f4f5</code></td><td class="num">12-15 03:36</td><td>–</td><td>Baseline: حالة المشروع قبل إصلاحات المراجعة (مع قوالب Windows، والقوالب الأصلية من Linux محفوظة في <code>templates_linux.npz</code>).</td><td>–</td></tr>
+      <tr><td><code>e58b366</code></td><td class="num">12-15 03:38</td><td><b>B1</b></td><td>الكاميرا على Windows: MSMF أولاً. كان DirectShow يعطي YUY2 بـ 8 FPS عند 1280×720 ويتجاهل طلب MJPG. أُضيف <code>--backend</code>، وطباعة الـ backend والـ FOURCC وسرعة الالتقاط المقاسة.</td><td>5 اختبارات <code>test_camera_*</code> و<code>test_backend_order</code> ناجحة. <code>perf_…005508.json</code> (قبل الإصلاح): <span class="num">7.83 FPS</span>، و<code>perf_…084000.json</code> (بعده): <span class="num">31.08 FPS</span>.</td></tr>
+      <tr><td><code>2c2490d</code></td><td class="num">12-15 03:40</td><td><b>B2</b></td><td><code>--record</code> كان ينتج ملفاً بحجم 0 بايت (<code>CAP_PROP_FPS = -1</code>). الإصلاح: الكاميرا تُسجَّل بالـ FPS المقاس على أول 15 Frame، ويُنشأ المجلد، والخطأ يُطبع.</td><td>5 اختبارات في <code>test_app.py</code> ناجحة. <code>demo_test.mp4</code>: 326 Frame بـ <span class="num">32.68 fps</span>. ملاحظة: يوجد ملف <code>demo_test.mp</code> بحجم 0 بايت (امتداد خاطئ، 15:58)، فالأفضل فحص هذه الحالة.</td></tr>
+      <tr><td><code>1f177d0</code></td><td class="num">12-15 03:46</td><td><b>B3</b></td><td>READ كان يعلق إلى الأبد على صورة كاميرا ناعمة (ضبابية 1.0–1.5). الحل: حد نسبي <code>1.03 × أحدّ Frame</code> بسقف 1.10، والتحذير يُطبع مرة واحدة.</td><td><code>test_soft_camera_is_read_not_stuck_in_read</code> و<code>…_moving_paper_is_not_read</code> و<code>test_too_blurred_still_paper_is_never_read</code> ناجحة.</td></tr>
+      <tr><td><code>931daa0</code></td><td class="num">12-15 03:48</td><td><b>B4</b></td><td>المفتاح <code>r</code> بعد LOST كان يُسقط التطبيق (<code>np.rot90(mask, None)</code> → TypeError). <code>_clear_reading()</code> صارت تلغي الفحص المعلّق.</td><td><code>test_force_read_after_lost_does_not_crash</code> (كان يفشل قبل الإصلاح بحسب رسالة الـ commit) ناجح.</td></tr>
+      <tr><td><code>d7b709d</code></td><td class="num">12-15 03:57</td><td><b>B5</b></td><td>الورقة المحمولة باليد لا تغادر LOCK. صار <q>الثبات</q> نسبة لحجم الخلية: <code>max(2 px, 0.1 cell)</code> على وسيط 3 Frames.</td><td><code>test_hand_tremor_is_read</code> ناجح.</td></tr>
+      <tr><td><code>941ea71</code></td><td class="num">12-15 03:59</td><td>–</td><td>ليس إصلاحاً: أزمنة الانتقالات في الـ console، و<code>search_to_track_s</code> و<code>state_changes</code> في تقرير الأداء.</td><td><code>perf_…160944.json</code>: <span class="num">search_to_track_s = [0.572]</span>.</td></tr>
+      <tr><td><code>2ef7004</code></td><td class="num">12-15 14:59</td><td>–</td><td>رسالة غير وصفية (<q>teeeet</q>). يضيف <code>hud.py</code> (499 سطراً)، والاستبدال يعيد الكشف ويعتمد الحجم الجديد (<code>_paper_replaced</code>)، وترتيب حدث LOST→SEARCH، وإعادة كتابة README، و<code>demo_test.mp4</code>، و3 تقارير perf.</td><td><code>test_paper_replaced_other_size</code> ناجح. <code>test_paper_replaced</code> يفشل (وكان يفشل قبل هذا الـ commit أيضاً، فُحص اليوم على <code>941ea71</code>). لا اختبار لـ HUD.</td></tr>
+      <tr><td><code>2ed8722</code></td><td class="num">12-15</td><td><b>T1.8</b></td><td><code>experiments/eval_snapshots.py</code>: T2+T3 لكل صورة ومقارنة بالشبكة الحقيقية، مع top-3 للخلايا الخاطئة.</td><td>4 اختبارات جديدة ناجحة. لم تُشغَّل على صور حقيقية (لا يوجد <code>snapshots/</code>).</td></tr>
+      <tr><td><code>3a56233</code></td><td class="num">12-15</td><td><b>T1.5</b></td><td>دقة القراءة لكل فلتر (Exp 4) في <code>t1_summary.json</code>.</td><td>3 اختبارات جديدة؛ <code>bilateral9</code> الأفضل للضجيج الغاوسي و<code>median3</code> للـ salt&amp;pepper.</td></tr>
+      <tr><td><code>7fd68e0</code></td><td class="num">12-15</td><td><b>T5.3</b></td><td><b>Bug:</b> صورة معكوسة دون <code>--mirror</code> أعطت EDGE <q>uncertain</q> (كلمة ليست على الورقة). لا بحث متسامح إذا لم تُوجد أي كلمة بالضبط.</td><td>الاختبار فشل قبل الإصلاح ونجح بعده؛ مع <code>--mirror</code> 8/9.</td></tr>
+      <tr><td><code>0fe81cd</code></td><td class="num">12-15</td><td><b>التجارب</b></td><td><code>--font</code> لـ t3/t4 و<code>experiments/fonts.py</code>؛ سيناريوهات T4 صارت generators، وt5 يعمل بذروة 175 MB.</td><td>6 اختبارات جديدة فشلت قبل التغيير؛ t3/t4/t5 شُغِّلت دون أي تعديل يدوي.</td></tr>
+      <tr><td><code>55ada31</code></td><td class="num">12-15</td><td><b>T5.6</b></td><td><code>tests/test_hud.py</code>؛ توثيق استعمال <code>draw_status_bar</code>.</td><td>22 اختباراً نجحت على الكود الحالي (لم يُكتشف خطأ في الـ HUD).</td></tr>
+      <tr><td><code>e191317</code></td><td class="num">12-15</td><td><b>B2</b></td><td><b>Bug:</b> <code>--record x.mp</code> ترك ملفاً بحجم 0 بايت (سبب <code>demo_test.mp</code>). حُذف الملف الفارغ، و<code>*.mp4</code> خارج git.</td><td><code>test_record_bad_extension_leaves_no_empty_file</code> فشل قبل الإصلاح ونجح بعده.</td></tr>
+      <tr><td><code>544e8bc</code></td><td class="num">12-15</td><td>–</td><td>README: كل الأرقام المعلَّمة <span class="flag">README≠results</span> من ملفات اليوم؛ تسمية الخط الحقيقي في t4.</td><td><span class="num">157/158</span> ناجحة.</td></tr>
+    </tbody>
+  </table>
+  <p class="small">المصدر: <code>git log --stat</code>. لا يوجد في التاريخ commit قبل الـ Baseline، فإصلاحات T1–T5 الموصوفة في AI_LOG وREADME (cornerSubPix، والهامش، والثقوب، والـ aliasing، وغيرها) غير ظاهرة كـ commits منفصلة.</p>
+</section>
+
+<!-- ============================================================ DELIVERABLES -->
+<section>
+  <h2>10. قائمة التسليمات <span class="en">(Deliverables)</span></h2>
+  <table>
+    <thead><tr><th style="width:24%">التسليم (من المواصفة)</th><th style="width:8%">الحالة</th><th style="width:36%">الموجود الآن</th><th>المتبقي عليك</th></tr></thead>
+    <tbody>
+      <tr><td><b>D1</b> Python Package منظّم</td><td class="st"><span class="badge ok">✔</span></td><td><code>ar_wordsearch/</code>: 14 ملف Python + <code>templates/</code>، و<code>python -m ar_wordsearch</code> يعمل.</td><td>–</td></tr>
+      <tr><td><b>D2</b> README.md</td><td class="st"><span class="badge ok">✔</span></td><td>شامل، والأرقام المعلَّمة حُدِّثت من <code>results/</code>، وعدد الاختبارات 158.</td><td>جدول التسليمات في آخره بعد إنجاز الـ Snapshots والفيديو.</td></tr>
+      <tr><td><b>D3</b> requirements.txt</td><td class="st"><span class="badge ok">✔</span></td><td>numpy، opencv-python، pytest، pillow.</td><td>اختياري: تثبيت الإصدارات المجرَّبة (OpenCV 5.1.0، NumPy 2.5.5).</td></tr>
+      <tr><td><b>D4</b> Unit Tests</td><td class="st"><span class="badge part">⚠</span></td><td><span class="num">158</span> اختباراً في 10 ملفات: <span class="num">157</span> ناجحاً و<span class="num">1</span> فاشل (<code>test_paper_replaced</code>، السبب في T4.5).</td><td>قرار بشأن القوالب أو القارئ (R/P وD/O) حتى ينجح.</td></tr>
+      <tr><td><b>D5</b> نتائج القياس JSON/CSV</td><td class="st"><span class="badge part">⚠</span></td><td>T1–T5 كلها (T1 وT3 وT4 وT5 أُعيدت اليوم)، و6 تقارير perf + قياس اليوم.</td><td>نتائج من الكاميرا الحية و<code>snapshots_eval.csv/json</code>.</td></tr>
+      <tr><td><b>D6</b> الـ Snapshots المصوَّرة</td><td class="st"><span class="badge miss">✖</span></td><td>لا يوجد مجلد <code>snapshots/</code> (وهو في <code>.gitignore</code>). أداة القياس <code>eval_snapshots.py</code> جاهزة.</td><td>نحو 10 صور بدورانات ومسافات وإضاءات مختلفة (مفتاح <code>s</code>)، وقياس الدقة عليها.</td></tr>
+      <tr><td><b>D7</b> التقرير PDF (3–5 صفحات)</td><td class="st"><span class="badge miss">✖</span></td><td>لا يوجد. هذه الوثيقة وثيقة حالة، وليست التقرير المطلوب.</td><td>الطريقة، وأهم التجارب والنتائج، وتحليل الأخطاء، وحدود النظام، و<b>مساهمة كل عضو</b>.</td></tr>
+      <tr><td><b>D8</b> Demo Video (2–4 دقائق، كاميرا حية)</td><td class="st"><span class="badge miss">✖</span></td><td><code>demo_test.mp4</code> (على القرص، خارج git الآن): <span class="num">10 s</span> فقط، و326 Frame في SEARCH دون ورقة أمام الكاميرا.</td><td>تسجيل متصل 2–4 دقائق بورقة مطبوعة: دوران، وإمالة، ويد، وإضاءة، وReset، وDebug.</td></tr>
+      <tr><td><b>D9</b> AI_LOG.md</td><td class="st"><span class="badge part">⚠</span></td><td>المشاكل والحلول لكل مهمة موثّقة.</td><td>ملء بنود <code>(fill in)</code> الخمسة (ما قُبل وما رُفض وما تحقّقتم منه)، وإضافة B1–B5 وHUD.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============================================================ RISKS -->
+<section class="cont">
+  <h2>11. المشاكل المتبقية ومخاطر العرض الحي <span class="small">(الأخطر أولاً)</span></h2>
+  <table>
+    <thead><tr><th style="width:4%">#</th><th style="width:10%">الخطورة</th><th style="width:43%">المشكلة</th><th>الإجراء المقترح</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><span class="badge miss">عالية</span></td><td><b>لم يُثبَت العمل على كاميرا حية مع ورقة.</b> تقارير الكاميرا الخمسة: <span class="num">votes = 0</span> و<span class="en">last_state = SEARCH</span> (<code>perf_…005508/084000/084227/132554/155900</code>)، والفيديو المسجَّل لا يُظهر ورقة. التشغيل الوحيد الذي وصل إلى TRACK كان على فيديو هاتف.</td><td>تجربة كاملة الآن بورقة مطبوعة أمام كاميرا اللابتوب نفسها، وحفظ الـ perf JSON. إذا لم تخرج من SEARCH، يُشغَّل وضع <code>d</code> لمعرفة السبب (<code>small_bin</code>، والمرشحات).</td></tr>
+      <tr><td>2</td><td><span class="badge miss">عالية</span></td><td>تسليمات ناقصة: التقرير PDF، وفيديو العرض، والـ Snapshots، وAI_LOG.</td><td>انظر القسم 10.</td></tr>
+      <tr><td>3</td><td><span class="badge part">متوسطة</span></td><td>قوالب Windows تخلط <code>R/P</code> و<code>Q/O</code> و<code>D/O</code> بفارق أقل من 0.03 على خطوط ليست في القوالب: <code>test_paper_replaced</code> يفشل (<span class="num">97.2 %</span>)، وfast_blur <span class="num">98 %</span>. بقوالب Linux: <span class="num">99.3 %</span> و<span class="num">100 %</span>.</td><td>قرار تصميم مطلوب: إضافة خطوط قريبة من الورقة إلى القوالب، أو ميزة <q>ساق R</q> و<q>ذيل Q</q>. عند العرض: <code>r</code> يعيد القراءة.</td></tr>
+      <tr><td>4</td><td><span class="badge ok">مُعالَجة</span></td><td>كانت التجارب t3/t4/t5 لا تعمل على Windows (خطوط Linux، وذاكرة t5).</td><td>أُصلح في <code>0fe81cd</code>: <code>--font</code>، والـ Frames تُولَّد عند الحاجة (175 MB).</td></tr>
+      <tr><td>5</td><td><span class="badge part">متوسطة</span></td><td>الـ Motion blur يُسقط الدقة إلى <span class="num">86.7 %</span> و<span class="num">133/192</span> كلمة (<code>t3_summary.json</code>). النظام يعتمد على رفض الـ Frames الضبابية، فإذا كانت الإضاءة ضعيفة (تعريض طويل) قد يبقى في READ.</td><td>إضاءة جيدة يوم العرض، وثبات الورقة ثانية واحدة. رسالة <q>soft camera</q> تظهر في الـ HUD.</td></tr>
+      <tr><td>6</td><td><span class="badge part">متوسطة</span></td><td>خط الورقة الجديدة في العرض غير معروف. الخطوط المحجوزة تعطي <span class="num">97.8–100 %</span>، وأضعفها Hershey (<span class="num">97.78 %</span>).</td><td>إضافة خطوط أخرى بـ <code>tools/make_templates.py --font</code> إذا عُرف الخط مسبقاً.</td></tr>
+      <tr><td>7</td><td><span class="badge part">متوسطة</span></td><td>fast_blur: خطأ الزاوية <span class="num">3.35 px</span> وسطياً (p95 <span class="num">10.5 px</span>) أثناء الاهتزاز، و83 Frame في LOCK. الحروف <span class="num">98 %</span> (السبب القوالب، انظر 3)، ولم يصوّت أي Frame ضبابي.</td><td>في العرض: بعد حركة سريعة تُثبَّت الورقة ثانية، و<code>r</code> إذا لزم.</td></tr>
+      <tr><td>8</td><td><span class="badge ok">منخفضة</span></td><td>الأداء يعتمد على الكاميرا: أول تشغيل كان <span class="num">7.83 FPS</span> مع DirectShow (أُصلح بـ B1، والآن <span class="num">29.65–32.1 FPS</span>).</td><td>التأكد من سطر <code>[camera] backend=msmf … fps</code> عند البدء، أو استعمال <code>--backend msmf</code>.</td></tr>
+      <tr><td>9</td><td><span class="badge ok">منخفضة</span></td><td>AI_LOG فيه أرقام من جهاز آخر، ورسالة commit غير وصفية (<code>teeeet</code>). README حُدِّث.</td><td>تحديث AI_LOG؛ توضيح الـ commit في التقرير.</td></tr>
+      <tr><td>10</td><td><span class="badge ok">مُعالَجة</span></td><td>كان <code>demo_test.mp</code> (0 بايت) و<code>demo_test.mp4</code> في git.</td><td>أُصلح في <code>e191317</code> (الفيديو باقٍ في تاريخ git القديم).</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============================================================ APPENDIX -->
+<section class="pb">
+  <h2>12. ملحق: طريقة التشغيل وملخص الاختبارات</h2>
+  <h3>الإعداد</h3>
+  <table>
+    <tbody>
+      <tr><td style="width:30%">بيئة افتراضية</td><td><code>python -m venv venv</code> ثم <code>venv\Scripts\activate</code></td></tr>
+      <tr><td>المكتبات</td><td><code>pip install -r requirements.txt</code></td></tr>
+      <tr><td>القوالب (مرة واحدة، تحتاج Pillow)</td><td><code>python tools/make_templates.py</code></td></tr>
+    </tbody>
+  </table>
+  <h3>الأمر الرئيسي والخيارات</h3>
+  <table>
+    <tbody>
+      <tr><td style="width:30%">كاميرا 0</td><td><code>python -m ar_wordsearch --source 0 --words words.txt</code></td></tr>
+      <tr><td>كاميرا معكوسة + Debug</td><td><code>python -m ar_wordsearch --source 0 --words words.txt --mirror --debug</code></td></tr>
+      <tr><td>فيديو + تسجيل</td><td><code>python -m ar_wordsearch --source demo.mp4 --words words.txt --record out.mp4</code></td></tr>
+      <tr><td>صورة / مجلد صور</td><td><code>--source data/examples/example_2.jpg</code> / <code>--source snapshots/</code></td></tr>
+      <tr><td>خيارات أخرى</td><td><code>--backend {auto,msmf,dshow,any}  --detect-width 640  --denoise  --threshold  --no-smooth  --no-display  --max-frames N  --loop</code></td></tr>
+    </tbody>
+  </table>
+  <h3>المفاتيح <span class="small">(<code>app.py: run() L318–356</code>)</span></h3>
+  <table>
+    <thead><tr><th style="width:18%">المفتاح</th><th>الوظيفة</th><th style="width:18%">المفتاح</th><th>الوظيفة</th></tr></thead>
+    <tbody>
+      <tr><td><code>q</code> / <code>Esc</code></td><td>خروج (يُحفظ <code>results/perf_*.json</code>)</td><td><code>x</code></td><td>Reset إلى SEARCH</td></tr>
+      <tr><td><code>Space</code> / <code>p</code></td><td>إيقاف مؤقت / متابعة</td><td><code>r</code></td><td>قراءة الورقة من جديد</td></tr>
+      <tr><td><code>s</code></td><td>Snapshot خام إلى <code>snapshots/</code></td><td><code>d</code></td><td>Debug Mode</td></tr>
+      <tr><td><code>h</code></td><td>HUD: full → compact → off</td><td><code>m</code></td><td>Mirror</td></tr>
+      <tr><td><code>f</code> / <code>t</code></td><td>تبديل الفلتر / الـ threshold</td><td><code>n</code></td><td>الصورة التالية (مجلد صور)</td></tr>
+    </tbody>
+  </table>
+  <h3>التجارب</h3>
+  <table>
+    <thead><tr><th style="width:38%">الأمر</th><th style="width:22%">المخرجات</th><th>الحالة على هذا الجهاز</th></tr></thead>
+    <tbody>
+      <tr><td><code>python experiments/t1_preprocessing_experiment.py</code></td><td><code>t1_*.csv/json</code></td><td>يعمل (≈ 20 s)، مع دقة القراءة لكل فلتر</td></tr>
+      <tr><td><code>python experiments/t2_grid_experiment.py</code></td><td><code>t2_*.csv/json</code></td><td>نتائج صالحة (02:40)</td></tr>
+      <tr><td><code>python experiments/t3_reader_experiment.py</code></td><td><code>t3_*.csv/json/png</code></td><td>يعمل (≈ 30 s)؛ <code>--font</code> لخطوط أخرى</td></tr>
+      <tr><td><code>python experiments/t4_tracking_experiment.py [--sweeps]</code></td><td><code>t4_summary.json</code> / <code>t4_sweeps.json</code></td><td>يعمل (≈ 5.5 دقائق)؛ <code>--font</code></td></tr>
+      <tr><td><code>python experiments/eval_snapshots.py --images snapshots/example_1 --truth data/examples/example_1.grid.txt</code></td><td><code>snapshots_eval.csv/json</code></td><td>جاهز، لا صور بعد</td></tr>
+      <tr><td><code>python experiments/t5_ar_experiment.py</code></td><td><code>t5_summary.json</code></td><td>يعمل، ذروة الذاكرة 175 MB</td></tr>
+    </tbody>
+  </table>
+  <h3>ملخص الاختبارات <span class="small">(<code>python -m pytest -q</code>، 2026-12-15)</span></h3>
+  <table>
+    <thead><tr><th>الملف</th><th>العدد</th><th>ناجح</th><th>فاشل</th><th>يغطي</th></tr></thead>
+    <tbody>
+      <tr><td><code>tests/test_t1.py</code></td><td class="num">22</td><td class="num">22</td><td class="num">0</td><td>VideoSource، والـ backends، وFPS/Timer، والفلاتر، والـ thresholds، والـ blur</td></tr>
+      <tr><td><code>tests/test_t2.py</code></td><td class="num">31</td><td class="num">31</td><td class="num">0</td><td>ترتيب الزوايا، وعدّ الخلايا، والجيران، والكشف، والرفض</td></tr>
+      <tr><td><code>tests/test_t3.py</code></td><td class="num">26</td><td class="num">26</td><td class="num">0</td><td>الثقوب والجذوع، والقراءة، والبحث، والـ tolerant، والـ solver</td></tr>
+      <tr><td><code>tests/test_t4.py</code></td><td class="num">14</td><td class="num">13</td><td class="num">1</td><td>الحالات، والدوران، واليد، والـ blur، والاستبدال، وB3–B5</td></tr>
+      <tr><td><code>tests/test_t5.py</code></td><td class="num">9</td><td class="num">9</td><td class="num">0</td><td>One-Euro، والـ overlay، والإسقاط، والـ status bar</td></tr>
+      <tr><td><code>tests/test_examples.py</code></td><td class="num">10</td><td class="num">10</td><td class="num">0</td><td>مثالا المشروع: الحجم والزوايا والدوران</td></tr>
+      <tr><td><code>tests/test_app.py</code></td><td class="num">8</td><td class="num">8</td><td class="num">0</td><td><code>--record</code> (B2)، و<code>--mirror</code> عبر <code>run()</code></td></tr>
+      <tr><td><code>tests/test_hud.py</code></td><td class="num">22</td><td class="num">22</td><td class="num">0</td><td>الـ HUD: الأوضاع، والأحجام، وحالات الكلمات، وبلا شبكة</td></tr>
+      <tr><td><code>tests/test_experiments.py</code></td><td class="num">12</td><td class="num">12</td><td class="num">0</td><td>دقة القراءة لكل فلتر، والخطوط، والـ generators والذاكرة</td></tr>
+      <tr><td><code>tests/test_eval_snapshots.py</code></td><td class="num">4</td><td class="num">4</td><td class="num">0</td><td>تقييم الـ Snapshots مقابل الشبكة الحقيقية</td></tr>
+      <tr><td><b>المجموع</b></td><td class="num"><b>158</b></td><td class="num"><b>157</b></td><td class="num"><b>1</b></td><td>الفاشل: <code>test_t4.py::test_paper_replaced</code> (<span class="num">0.9722 &lt; 0.98</span>، السبب في T4.5)</td></tr>
+    </tbody>
+  </table>
+</section>
+
+</body>
+</html>

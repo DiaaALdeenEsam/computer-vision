@@ -1,0 +1,4 @@
+numpy>=1.24
+opencv-python>=4.8
+pytest>=7.0    # unit tests only
+pillow>=10.0   # only tools/make_templates.py and the T3 experiment (fonts); not used by the app

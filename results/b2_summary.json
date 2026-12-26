@@ -1,0 +1,93 @@
+{
+  "correctness": {
+    "grids": 60,
+    "words": 593,
+    "true_path_found": 593,
+    "recall": 1.0,
+    "mean_extra_paths": 1.212,
+    "max_extra_paths": 19
+  },
+  "timing": {
+    "grid": "16x16",
+    "words": 10,
+    "runs": 200,
+    "median_ms": 0.34,
+    "p95_ms": 0.7,
+    "max_ms": 1.12,
+    "median_nodes": 219,
+    "frame_budget_ms_at_15fps": 66.7,
+    "worst_case_all_A": {
+      "ms": 25.3,
+      "nodes": 60001,
+      "truncated": true
+    }
+  },
+  "false_words": {
+    "4": {
+      "tests": 3000,
+      "false_found": 181,
+      "rate": 0.0603
+    },
+    "5": {
+      "tests": 3000,
+      "false_found": 52,
+      "rate": 0.0173
+    },
+    "6": {
+      "tests": 3000,
+      "false_found": 12,
+      "rate": 0.004
+    },
+    "7": {
+      "tests": 3000,
+      "false_found": 3,
+      "rate": 0.001
+    }
+  },
+  "end_to_end": {
+    "flat": {
+      "state": "TRACK",
+      "found": 8,
+      "words": 9,
+      "true_paths_found": 8,
+      "planted": 8,
+      "zebra_found": false,
+      "orientation_deg": 0,
+      "bent_words": 8,
+      "search_ms": 4.1
+    },
+    "tilted": {
+      "state": "TRACK",
+      "found": 8,
+      "words": 9,
+      "true_paths_found": 8,
+      "planted": 8,
+      "zebra_found": false,
+      "orientation_deg": 0,
+      "bent_words": 8,
+      "search_ms": 4.2
+    },
+    "tilted_rot90": {
+      "state": "TRACK",
+      "found": 8,
+      "words": 9,
+      "true_paths_found": 8,
+      "planted": 8,
+      "zebra_found": false,
+      "orientation_deg": 270,
+      "bent_words": 8,
+      "search_ms": 6.7
+    },
+    "tilted_rot180": {
+      "state": "TRACK",
+      "found": 8,
+      "words": 9,
+      "true_paths_found": 8,
+      "planted": 8,
+      "zebra_found": false,
+      "orientation_deg": 180,
+      "bent_words": 8,
+      "search_ms": 3.9
+    }
+  }
+}
